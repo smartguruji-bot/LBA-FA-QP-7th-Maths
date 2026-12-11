@@ -3,435 +3,928 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f766e">
-<meta name="description" content="इयत्ता 7 वी गणित मराठी माध्यम LBA / FA प्रश्नपत्रिका जनरेटर - SmartGuruji">
-<title>इयत्ता 7 वी गणित - LBA / FA प्रश्नपत्रिका जनरेटर | SmartGuruji</title>
+<title>इयत्ता 7 वी गणित (भाग 1 व 2) - LBA / FA 15/20/30 गुण प्रश्नपत्रिका जनरेटर | SmartGuruji</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* SmartGuruji Class 7 Maths LBA Generator - all styles are namespaced */
-#sg7MathLba26Root,#sg7MathLba26Root *{box-sizing:border-box}
-#sg7MathLba26Root{--sg7-teal:#0f766e;--sg7-blue:#075985;--sg7-indigo:#3730a3;--sg7-ink:#172033;--sg7-muted:#64748b;--sg7-line:#cbd5e1;--sg7-bg:#f1f5f9;width:100%;max-width:1220px;margin:18px auto;padding:0 10px;color:var(--sg7-ink);font-family:"Mukta","Noto Sans Devanagari","Nirmala UI",Mangal,sans-serif;font-size:1.2rem;line-height:1.5}
-#sg7MathLba26Root button,#sg7MathLba26Root input,#sg7MathLba26Root select{font:inherit}
-#sg7MathLba26Root .sg7m26-shell{background:#fff;border:1px solid #dbe3ed;border-radius:22px;overflow:hidden;box-shadow:0 16px 42px rgba(15,23,42,.08)}
-#sg7MathLba26Root .sg7m26-hero{padding:28px 18px 24px;text-align:center;background:linear-gradient(135deg,#0f766e,#0369a1 56%,#312e81);color:#fff}
-#sg7MathLba26Root .sg7m26-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
-#sg7MathLba26Root .sg7m26-logo{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.35);border-radius:15px;background:rgba(255,255,255,.16);font-size:26px}
-#sg7MathLba26Root .sg7m26-brand h1{margin:0;color:#fff;font-size:2rem;font-weight:800;line-height:1.2}
-#sg7MathLba26Root .sg7m26-hero h2{margin:8px 0 0;color:#e0f2fe;font-size:1.42rem;font-weight:800}
-#sg7MathLba26Root .sg7m26-hero p{max-width:850px;margin:8px auto 0;color:#e0f2fe;font-size:1.02rem}
-#sg7MathLba26Root .sg7m26-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:15px}
-#sg7MathLba26Root .sg7m26-tag{padding:5px 13px;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(0,0,0,.18);color:#fff;font-size:.92rem;font-weight:700}
-#sg7MathLba26Root .sg7m26-work{padding:22px;background:#f8fafc}
-#sg7MathLba26Root .sg7m26-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#sg7MathLba26Root .sg7m26-card{min-width:0;padding:16px 18px;border:1px solid #cbd5e1;border-radius:16px;background:#fff;box-shadow:0 3px 9px rgba(15,23,42,.035)}
-#sg7MathLba26Root .sg7m26-full{grid-column:1/-1}
-#sg7MathLba26Root .sg7m26-label{display:flex;align-items:center;gap:9px;margin:0 0 10px;color:#0f172a;font-size:1.08rem;font-weight:800}
-#sg7MathLba26Root .sg7m26-step{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:#ccfbf1;color:#0f766e;font-size:.9rem;font-weight:800}
-#sg7MathLba26Root .sg7m26-control{width:100%;min-height:46px;padding:9px 12px;border:2px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-size:1.02rem}
-#sg7MathLba26Root .sg7m26-control:focus{outline:3px solid rgba(13,148,136,.16);border-color:#0f766e}
-#sg7MathLba26Root .sg7m26-hint{margin:7px 0 0;color:#64748b;font-size:.9rem}
-#sg7MathLba26Root .sg7m26-markTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-#sg7MathLba26Root .sg7m26-markBtn{padding:11px 8px;border:2px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#1e293b;font-weight:800;cursor:pointer;transition:.18s}
-#sg7MathLba26Root .sg7m26-markBtn:hover{border-color:#0f766e;background:#f0fdfa}
-#sg7MathLba26Root .sg7m26-markBtn.sg7m26-active{border-color:transparent;background:linear-gradient(135deg,#0f766e,#0369a1);color:#fff;box-shadow:0 5px 12px rgba(3,105,161,.2)}
-#sg7MathLba26Root .sg7m26-modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#sg7MathLba26Root .sg7m26-tabBtn{padding:11px 12px;border:2px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#1e293b;font-weight:800;cursor:pointer}
-#sg7MathLba26Root .sg7m26-tabBtn.sg7m26-active{border-color:#0f766e;background:#ecfdf5;color:#065f46}
-#sg7MathLba26Root .sg7m26-lessonHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-#sg7MathLba26Root .sg7m26-catTabs{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0 13px}
-#sg7MathLba26Root .sg7m26-catBtn{padding:6px 13px;border:1px solid #94a3b8;border-radius:22px;background:#fff;color:#334155;font-size:.94rem;font-weight:700;cursor:pointer}
-#sg7MathLba26Root .sg7m26-catBtn.sg7m26-catOn{border-color:#0f766e;background:#0f766e;color:#fff}
-#sg7MathLba26Root .sg7m26-selectAll{padding:7px 12px;border:0;border-radius:9px;background:#334155;color:#fff;font-weight:700;cursor:pointer}
-#sg7MathLba26Root .sg7m26-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#sg7MathLba26Root .sg7m26-lesson{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border:1px solid #cbd5e1;border-radius:11px;background:#f8fafc;color:#0f172a;font-size:.98rem;font-weight:700;line-height:1.35;cursor:pointer}
-#sg7MathLba26Root .sg7m26-lesson:hover{border-color:#5eead4;background:#f0fdfa}
-#sg7MathLba26Root .sg7m26-lesson input{width:18px;height:18px;flex:0 0 auto;margin:4px 0 0;accent-color:#0f766e}
-#sg7MathLba26Root .sg7m26-lesson small{display:block;margin-top:2px;color:#64748b;font-size:.83rem;font-weight:500}
-#sg7MathLba26Root .sg7m26-partTitle{grid-column:1/-1;margin:12px 0 1px;padding:7px 10px;border-left:4px solid #0f766e;border-radius:6px;background:#e0f2fe;color:#075985;font-weight:800}
-#sg7MathLba26Root .sg7m26-typeGrid{display:flex;gap:9px 16px;flex-wrap:wrap}
-#sg7MathLba26Root .sg7m26-type{display:inline-flex;align-items:center;gap:7px;padding:5px 8px;border-radius:8px;background:#f8fafc;color:#334155;font-weight:700}
-#sg7MathLba26Root .sg7m26-type input{width:17px;height:17px;accent-color:#0f766e}
-#sg7MathLba26Root .sg7m26-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:17px;padding:15px;border:1px solid #cbd5e1;border-radius:16px;background:#fff}
-#sg7MathLba26Root .sg7m26-btn{width:100%;min-height:47px;padding:10px 9px;border:0;border-radius:10px;color:#fff;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 10px rgba(15,23,42,.1);transition:.18s}
-#sg7MathLba26Root .sg7m26-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}
-#sg7MathLba26Root .sg7m26-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-#sg7MathLba26Root .sg7m26-generate{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
-#sg7MathLba26Root .sg7m26-keyBtn{background:#d97706}
-#sg7MathLba26Root .sg7m26-previewBtn{background:#2563eb}
-#sg7MathLba26Root .sg7m26-printBtn{background:#059669}
-#sg7MathLba26Root .sg7m26-status{display:none;margin-top:13px;padding:11px 14px;border:1px solid;border-radius:10px;font-size:.98rem;font-weight:700}
-#sg7MathLba26Root .sg7m26-status.sg7m26-ok{display:block;border-color:#86efac;background:#dcfce7;color:#166534}
-#sg7MathLba26Root .sg7m26-status.sg7m26-warn{display:block;border-color:#fcd34d;background:#fef3c7;color:#92400e}
-#sg7MathLba26Root .sg7m26-sourceNote{margin:14px 0 0;padding:12px 14px;border:1px solid #bae6fd;border-radius:12px;background:#eff6ff;color:#1e3a8a;font-size:.93rem}
-#sg7MathLba26Root .sg7m26-previewArea{display:none;padding:22px 12px 30px;border-top:1px solid #cbd5e1;background:#e2e8f0}
-#sg7MathLba26Root .sg7m26-previewBar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 auto 15px}
-#sg7MathLba26Root .sg7m26-miniTab{padding:8px 15px;border:2px solid #94a3b8;border-radius:30px;background:#fff;color:#334155;font-size:.94rem;font-weight:800;cursor:pointer}
-#sg7MathLba26Root .sg7m26-miniTab.sg7m26-active{border-color:#0f766e;background:#0f766e;color:#fff}
-#sg7MathLba26Root .sg7m26-pages{display:flex;flex-direction:column;align-items:center;gap:18px;overflow-x:auto}
-#sg7MathLba26Root .sg7m26-paperPage{position:relative;width:210mm;min-height:297mm;padding:12mm 13mm 15mm;border:2.5px solid #111;outline:1px solid #111;outline-offset:-6px;background:#fff;color:#000;box-shadow:0 8px 24px rgba(15,23,42,.13);font-size:15px;line-height:1.48}
-#sg7MathLba26Root .sg7m26-paperHead{text-align:center;padding-bottom:9px;margin-bottom:11px;border-bottom:2px solid #111}
-#sg7MathLba26Root .sg7m26-paperSchool{margin:0;color:#000;font-size:20px;font-weight:800}
-#sg7MathLba26Root .sg7m26-paperTitle{margin:2px 0;color:#000;font-size:17px;font-weight:800}
-#sg7MathLba26Root .sg7m26-paperSub{margin:2px 0;color:#111;font-size:13px;font-weight:700}
-#sg7MathLba26Root .sg7m26-paperMeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:7px;padding:0 3px;font-size:13px;font-weight:800}
-#sg7MathLba26Root .sg7m26-studentRow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:7px;border-top:1px dashed #555;font-size:13px;font-weight:700}
-#sg7MathLba26Root .sg7m26-sectionTitle{display:flex;justify-content:space-between;gap:10px;margin:10px 0 7px;padding-bottom:3px;border-bottom:1px solid #777;font-size:15.5px;font-weight:800}
-#sg7MathLba26Root .sg7m26-question{margin:7px 0 9px;break-inside:avoid;page-break-inside:avoid}
-#sg7MathLba26Root .sg7m26-qrow{display:flex;align-items:flex-start;gap:5px}
-#sg7MathLba26Root .sg7m26-qnum{flex:0 0 auto;font-weight:800}
-#sg7MathLba26Root .sg7m26-qtext{flex:1;font-weight:600}
-#sg7MathLba26Root .sg7m26-qmark{flex:0 0 auto;padding-left:5px;font-size:12px;font-weight:800;white-space:nowrap}
-#sg7MathLba26Root .sg7m26-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px;margin:4px 0 3px 25px;font-size:13.5px}
-#sg7MathLba26Root .sg7m26-option{display:flex;gap:5px;align-items:flex-start}
-#sg7MathLba26Root .sg7m26-answerLine{display:flex;gap:7px;align-items:flex-end;margin:6px 0 3px 25px;font-size:12px}
-#sg7MathLba26Root .sg7m26-dots{flex:1;min-width:35px;height:18px;border-bottom:1px dotted #444}
-#sg7MathLba26Root .sg7m26-writingLines{margin:5px 0 4px 25px}
-#sg7MathLba26Root .sg7m26-writingLines span{display:block;height:23px;border-bottom:1px dotted #777}
-#sg7MathLba26Root .sg7m26-workHint{margin:5px 0 0 25px;color:#333;font-size:12px;font-style:italic}
-#sg7MathLba26Root .sg7m26-paperFooter{position:absolute;right:13mm;bottom:6mm;left:13mm;display:flex;justify-content:space-between;gap:10px;color:#555;font-size:10px;font-weight:700}
-#sg7MathLba26Root .sg7m26-watermark{color:#64748b;font-style:italic;letter-spacing:.4px}
-#sg7MathLba26Root .sg7m26-keyPage{min-height:180mm}
-#sg7MathLba26Root .sg7m26-keyTitle{margin:0 0 12px;text-align:center;text-decoration:underline;font-size:18px;font-weight:800}
-#sg7MathLba26Root .sg7m26-keyItem{display:grid;grid-template-columns:38px 1fr;gap:6px;margin:8px 0;padding-bottom:6px;border-bottom:1px dotted #aaa;break-inside:avoid}
-#sg7MathLba26Root .sg7m26-keyNum{font-weight:800}
-#sg7MathLba26Root .sg7m26-keyAnswer{font-weight:700}
-#sg7MathLba26Root .sg7m26-hide{display:none!important}
-#sg7MathLba26Root .sg7m26-footnote{margin:12px auto 0;max-width:1000px;color:#64748b;text-align:center;font-size:.88rem}
-@media(max-width:850px){#sg7MathLba26Root .sg7m26-actions{grid-template-columns:1fr 1fr}}
-@media(max-width:680px){#sg7MathLba26Root{padding:0 7px;margin:9px auto;font-size:1.15rem}#sg7MathLba26Root .sg7m26-work{padding:14px}#sg7MathLba26Root .sg7m26-grid,#sg7MathLba26Root .sg7m26-lessons{grid-template-columns:1fr}#sg7MathLba26Root .sg7m26-full{grid-column:auto}#sg7MathLba26Root .sg7m26-modeTabs{grid-template-columns:1fr}#sg7MathLba26Root .sg7m26-paperPage{width:100%;min-height:0;padding:18px 16px 35px;font-size:13.5px;outline-offset:-5px}#sg7MathLba26Root .sg7m26-paperSchool{font-size:18px}#sg7MathLba26Root .sg7m26-paperTitle{font-size:15px}#sg7MathLba26Root .sg7m26-options{grid-template-columns:1fr 1fr;margin-left:15px}#sg7MathLba26Root .sg7m26-answerLine,#sg7MathLba26Root .sg7m26-writingLines{margin-left:12px}#sg7MathLba26Root .sg7m26-paperFooter{position:static;margin-top:18px}}
-@media(max-width:440px){#sg7MathLba26Root .sg7m26-markTabs{gap:6px}#sg7MathLba26Root .sg7m26-markBtn{font-size:.95rem;padding:10px 4px}#sg7MathLba26Root .sg7m26-actions{grid-template-columns:1fr}#sg7MathLba26Root .sg7m26-hero{padding:22px 12px}#sg7MathLba26Root .sg7m26-brand h1{font-size:1.75rem}}
+body{margin:0;padding:0;background:#f1f5f9;color:#1e293b;-webkit-text-size-adjust:100%}
+#sg7MatLba26Root,#sg7MatLba26Root *{box-sizing:border-box}
+#sg7MatLba26Root{width:100%;max-width:1180px;margin:20px auto;padding:0 10px;font-family:"Mukta","Noto Sans Devanagari","Nirmala UI",Mangal,sans-serif!important;color:#1e293b!important;font-size:1.2rem;line-height:1.58}
+#sg7MatLba26Root .sg7m26-shell{background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;box-shadow:0 18px 38px rgba(15,23,42,.08)}
+#sg7MatLba26Root .sg7m26-hero{padding:28px 20px 24px;text-align:center;color:#fff!important;background:linear-gradient(135deg,#0f766e,#0369a1 55%,#1e3a8a)}
+#sg7MatLba26Root .sg7m26-brand{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:8px}
+#sg7MatLba26Root .sg7m26-logo{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-size:26px}
+#sg7MatLba26Root .sg7m26-brand h2{margin:0!important;color:#fff!important;font-size:1.9rem!important;font-weight:800}
+#sg7MatLba26Root .sg7m26-hero h3{margin:0!important;color:#e0f2fe!important;font-size:1.35rem!important;font-weight:700}
+#sg7MatLba26Root .sg7m26-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+#sg7MatLba26Root .sg7m26-tag{padding:5px 13px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.28);color:#fff!important;font-size:.9rem;font-weight:700}
+#sg7MatLba26Root .sg7m26-work{padding:24px;background:#f8fafc}
+#sg7MatLba26Root .sg7m26-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#sg7MatLba26Root .sg7m26-card{background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:16px 18px;box-shadow:0 4px 8px rgba(15,23,42,.03)}
+#sg7MatLba26Root .sg7m26-full{grid-column:1/-1}
+#sg7MatLba26Root .sg7m26-label{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-weight:800;font-size:1.05rem;color:#0f172a!important}
+#sg7MatLba26Root .sg7m26-step{padding:2px 9px;border-radius:8px;background:#ccfbf1;color:#0f766e!important;font-size:.85rem;font-weight:800}
+#sg7MatLba26Root .sg7m26-control{width:100%;padding:10px 13px;border:2px solid #cbd5e1;border-radius:10px;background:#fff!important;color:#0f172a!important;font:600 1.02rem inherit;-webkit-appearance:none;appearance:none}
+#sg7MatLba26Root select.sg7m26-control{background-image:linear-gradient(45deg,transparent 50%,#334155 50%),linear-gradient(135deg,#334155 50%,transparent 50%);background-position:calc(100% - 18px) calc(50% - 2px),calc(100% - 12px) calc(50% - 2px);background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
+#sg7MatLba26Root .sg7m26-control:focus{outline:none;border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+#sg7MatLba26Root .sg7m26-marksTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#sg7MatLba26Root .sg7m26-modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sg7MatLba26Root .sg7m26-tabBtn,#sg7MatLba26Root .sg7m26-markBtn{padding:11px 14px;border:2px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#1e293b!important;font:700 1rem inherit;cursor:pointer;transition:.2s;text-align:center}
+#sg7MatLba26Root .sg7m26-tabBtn:hover,#sg7MatLba26Root .sg7m26-markBtn:hover{border-color:#0f766e;background:#f0fdfa}
+#sg7MatLba26Root .sg7m26-tabBtn.sg7m26-active,#sg7MatLba26Root .sg7m26-markBtn.sg7m26-active{background:linear-gradient(135deg,#0f766e,#0369a1)!important;color:#fff!important;border-color:transparent;box-shadow:0 4px 12px rgba(3,105,161,.22)}
+#sg7MatLba26Root .sg7m26-lesson-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+#sg7MatLba26Root .sg7m26-catTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#sg7MatLba26Root .sg7m26-catBtn{padding:5px 13px;border:1px solid #94a3b8;border-radius:20px;background:#fff;color:#1e293b!important;font:700 .9rem inherit;cursor:pointer}
+#sg7MatLba26Root .sg7m26-catBtn.sg7m26-catOn{background:#0f766e!important;color:#fff!important;border-color:#0f766e}
+#sg7MatLba26Root .sg7m26-selectall{padding:7px 13px;border:0;border-radius:9px;background:#334155!important;color:#fff!important;font:700 .92rem inherit;cursor:pointer}
+#sg7MatLba26Root .sg7m26-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#sg7MatLba26Root .sg7m26-lesson{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;background:#f8fafc!important;border:1px solid #cbd5e1;border-radius:10px;cursor:pointer;font-size:.98rem!important;font-weight:700!important;line-height:1.4;color:#0f172a!important;opacity:1!important;visibility:visible!important}
+#sg7MatLba26Root .sg7m26-lesson span{color:#0f172a!important;display:inline!important;visibility:visible!important}
+#sg7MatLba26Root .sg7m26-lesson:hover{background:#f0fdfa!important;border-color:#5eead4}
+#sg7MatLba26Root .sg7m26-lesson input{width:18px;height:18px;margin-top:3px;accent-color:#0f766e;flex-shrink:0}
+#sg7MatLba26Root .sg7m26-badge{display:inline-block!important;padding:1px 6px;border-radius:5px;font-size:.75rem!important;font-weight:800!important;margin-right:4px}
+#sg7MatLba26Root .sg7m26-bS1{background:#dbeafe!important;color:#1e40af!important}
+#sg7MatLba26Root .sg7m26-bS2{background:#fce7f3!important;color:#9d174d!important}
+#sg7MatLba26Root .sg7m26-actions{margin-top:18px;padding:16px;background:#fff;border:1px solid #cbd5e1;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#sg7MatLba26Root .sg7m26-btn{width:100%;padding:12px 10px;border:0;border-radius:10px;color:#fff!important;font:800 .98rem inherit;cursor:pointer;transition:.2s;box-shadow:0 5px 12px rgba(15,23,42,.11)}
+#sg7MatLba26Root .sg7m26-btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+#sg7MatLba26Root .sg7m26-btn:disabled{opacity:.5;cursor:not-allowed}
+#sg7MatLba26Root .sg7m26-generate{background:linear-gradient(135deg,#7c3aed,#5b21b6)!important}
+#sg7MatLba26Root .sg7m26-key{background:#d97706!important}
+#sg7MatLba26Root .sg7m26-preview{background:#2563eb!important}
+#sg7MatLba26Root .sg7m26-print{background:#059669!important}
+#sg7MatLba26Root .sg7m26-status{display:none;margin-top:14px;padding:10px 14px;border-radius:10px;font-size:1rem;font-weight:700;text-align:center}
+#sg7MatLba26Root .sg7m26-ok{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac}
+#sg7MatLba26Root .sg7m26-warn{display:block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+#sg7MatLba26Root .sg7m26-previewArea{display:none;padding:24px;background:#e2e8f0;border-top:1px solid #cbd5e1;overflow-x:auto}
+#sg7MatLba26Root .sg7m26-previewBar{max-width:210mm;margin:0 auto 14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#sg7MatLba26Root .sg7m26-miniTab{padding:7px 16px;border:2px solid #94a3b8;border-radius:50px;background:#fff;color:#1e293b!important;font:700 .95rem inherit;cursor:pointer}
+#sg7MatLba26Root .sg7m26-miniTab.sg7m26-active{background:#0f766e!important;color:#fff!important;border-color:#0f766e}
+/* Class 7 Age-Appropriate Paper Typography */
+#sg7MatLba26Root .sg7m26-sheet{width:210mm;min-height:297mm;margin:0 auto;padding:13mm 14mm 20mm;background:#fff;color:#000!important;box-shadow:0 10px 30px rgba(0,0,0,.15);font-size:15.5px;line-height:1.65;position:relative;border:2.5px solid #000;outline:1px solid #000;outline-offset:-6px}
+#sg7MatLba26Root .sg7m26-header{text-align:center;border-bottom:2px solid #000;padding-bottom:9px;margin-bottom:14px}
+#sg7MatLba26Root .sg7m26-school{font-size:21px;font-weight:800;margin:0;color:#000!important}
+#sg7MatLba26Root .sg7m26-test{font-size:17px;font-weight:800;margin:3px 0 4px;color:#000!important}
+#sg7MatLba26Root .sg7m26-lessonInfo{font-size:13.5px;font-weight:700;color:#1e293b;margin:0 0 5px}
+#sg7MatLba26Root .sg7m26-modeBadge{display:inline-block;padding:2px 10px;border:1px solid #000;border-radius:4px;font-size:12.5px;font-weight:800;margin-bottom:5px}
+#sg7MatLba26Root .sg7m26-meta{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:14px;font-weight:800;flex-wrap:wrap;padding:0 4px}
+#sg7MatLba26Root .sg7m26-studentRow{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:7px;border-top:1px dashed #555;font-size:13.5px;font-weight:700;flex-wrap:wrap}
+#sg7MatLba26Root .sg7m26-sec{margin-bottom:13px}
+#sg7MatLba26Root .sg7m26-qhead{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:800;margin:13px 0 7px;padding-bottom:3px;border-bottom:1px solid #94a3b8}
+#sg7MatLba26Root .sg7m26-qmarks{font-size:13.5px;font-weight:800;white-space:nowrap;margin-left:10px}
+#sg7MatLba26Root .sg7m26-qblock{margin:7px 0 11px;break-inside:avoid;page-break-inside:avoid}
+#sg7MatLba26Root .sg7m26-q{margin:5px 0 4px 10px;font-weight:700}
+#sg7MatLba26Root .sg7m26-picBox{display:flex;align-items:center;gap:14px;margin:6px 0 8px 22px;padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#f8fafc}
+#sg7MatLba26Root .sg7m26-picSvg{flex-shrink:0;width:136px;height:82px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #94a3b8;border-radius:8px;padding:4px}
+#sg7MatLba26Root .sg7m26-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px;margin:4px 0 6px 24px;font-size:14.2px;font-weight:600;align-items:start}
+#sg7MatLba26Root .sg7m26-ansLine{display:flex;align-items:flex-end;gap:8px;margin:6px 0 11px 24px;font-size:13.8px;font-weight:700;color:#222}
+#sg7MatLba26Root .sg7m26-line{flex:1;height:24px;border-bottom:1.2px dotted #444}
+#sg7MatLba26Root .sg7m26-box{width:94%;height:84px;margin:6px 0 12px 24px;border:1px solid #666;border-radius:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#e2e8f0 27px,#e2e8f0 28px)}
+#sg7MatLba26Root .sg7m26-medbox{height:114px}
+#sg7MatLba26Root .sg7m26-qpOnly .sg7m26-qblock{margin:6px 0 8px}
+#sg7MatLba26Root .sg7m26-keySheet{display:none;margin-top:24px;border-top:3px dashed #94a3b8;padding-top:16px}
+#sg7MatLba26Root .sg7m26-keyTitle{text-align:center;text-decoration:underline;font-size:18px;font-weight:800;margin:0 0 12px}
+#sg7MatLba26Root .sg7m26-keyAns{margin:4px 0 4px 18px;color:#b91c1c;font-weight:700;font-size:14.5px}
+#sg7MatLba26Root .sg7m26-watermark{position:absolute;right:14px;bottom:9px;font-size:10.5px;color:rgba(0,0,0,.42)!important;font-style:italic;font-weight:800;letter-spacing:.4px;pointer-events:none}
+@media(max-width:900px){#sg7MatLba26Root .sg7m26-actions{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){#sg7MatLba26Root .sg7m26-grid,#sg7MatLba26Root .sg7m26-modeTabs,#sg7MatLba26Root .sg7m26-lessons{grid-template-columns:1fr}#sg7MatLba26Root .sg7m26-full{grid-column:auto}}
+@media(max-width:600px){#sg7MatLba26Root .sg7m26-work{padding:16px}#sg7MatLba26Root .sg7m26-actions{grid-template-columns:1fr;padding:14px}#sg7MatLba26Root .sg7m26-marksTabs{grid-template-columns:1fr}#sg7MatLba26Root .sg7m26-sheet{width:100%;min-height:auto;padding:12px;font-size:14.2px}#sg7MatLba26Root .sg7m26-options{grid-template-columns:1fr 1fr;margin-left:12px}#sg7MatLba26Root .sg7m26-ansLine,#sg7MatLba26Root .sg7m26-box,#sg7MatLba26Root .sg7m26-picBox{margin-left:8px;width:96%}#sg7MatLba26Root .sg7m26-picBox{flex-direction:column;align-items:flex-start}}
+@media print{
+  body *{visibility:hidden}
+  #sg7MatLba26Root #sg7m26Paper,#sg7MatLba26Root #sg7m26Paper *{visibility:visible}
+  #sg7MatLba26Root #sg7m26KeySheet{display:none!important}
+  #sg7MatLba26Root #sg7m26Paper{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none}
+}
 </style>
 </head>
 <body>
-<div id="sg7MathLba26Root">
- <div class="sg7m26-shell">
-  <header class="sg7m26-hero">
-   <div class="sg7m26-brand"><div class="sg7m26-logo">∑</div><h1>SmartGuruji</h1></div>
-   <h2>इयत्ता 7 वी गणित (मराठी माध्यम) - LBA / FA प्रश्नपत्रिका जनरेटर</h2>
-   <p>कर्नाटक राज्य शैक्षणिक संशोधन व प्रशिक्षण विभागाच्या 2026-27 सुधारित LBA प्रश्नसंचावर आधारित</p>
-   <div class="sg7m26-tags">
+
+<div id="sg7MatLba26Root">
+<div class="sg7m26-shell">
+<header class="sg7m26-hero">
+  <div class="sg7m26-brand"><div class="sg7m26-logo">📐</div><h2>SmartGuruji</h2></div>
+  <h3>इयत्ता 7 वी गणित (मराठी माध्यम – भाग 1 व 2) – LBA / FA प्रश्नपत्रिका जनरेटर</h3>
+  <div class="sg7m26-tags">
     <span class="sg7m26-tag">📘 LBA 2026-27</span>
     <span class="sg7m26-tag">🎯 15 / 20 / 30 गुण</span>
-    <span class="sg7m26-tag">📚 सर्व 15 घटक</span>
-    <span class="sg7m26-tag">📄 A4 PDF / Print</span>
-   </div>
-  </header>
-  <section class="sg7m26-work">
-   <div class="sg7m26-grid">
-    <div class="sg7m26-card">
-     <div class="sg7m26-label"><span class="sg7m26-step">1</span>शाळेचे नाव</div>
-     <input id="sg7m26School" class="sg7m26-control" type="text" maxlength="120" placeholder="उदा. सरकारी मराठी उच्च प्राथमिक शाळा">
+    <span class="sg7m26-tag">📚 सर्व 15 प्रकरणे (सत्र 1 व 2)</span>
+    <span class="sg7m26-tag">🖼️ आकृती आधारित प्रश्न + A4 PDF</span>
+  </div>
+</header>
+
+<section class="sg7m26-work">
+<div class="sg7m26-grid">
+  <div class="sg7m26-card">
+    <div class="sg7m26-label"><span class="sg7m26-step">1</span>शाळेचे नाव</div>
+    <input id="sg7m26School" class="sg7m26-control" type="text" placeholder="उदा. सरकारी मराठी उच्च प्राथमिक शाळा">
+  </div>
+  <div class="sg7m26-card">
+    <div class="sg7m26-label"><span class="sg7m26-step">2</span>चाचणीचे नाव</div>
+    <input id="sg7m26Test" class="sg7m26-control" type="text" placeholder="उदा. आकारिक मूल्यमापन (FA) / LBA घटक चाचणी">
+  </div>
+
+  <div class="sg7m26-card">
+    <div class="sg7m26-label"><span class="sg7m26-step">3</span>एकूण गुण निवडा (15 / 20 / 30)</div>
+    <div class="sg7m26-marksTabs" id="sg7m26MarksTabs">
+      <button type="button" class="sg7m26-markBtn" data-marks="15">15 गुण</button>
+      <button type="button" class="sg7m26-markBtn sg7m26-active" data-marks="20">20 गुण</button>
+      <button type="button" class="sg7m26-markBtn" data-marks="30">30 गुण</button>
     </div>
-    <div class="sg7m26-card">
-     <div class="sg7m26-label"><span class="sg7m26-step">2</span>चाचणीचे नाव</div>
-     <input id="sg7m26Test" class="sg7m26-control" type="text" maxlength="100" placeholder="उदा. आकारिक मूल्यमापन / घटक चाचणी" value="अध्ययन निष्पत्ती आधारित मूल्यमापन">
+  </div>
+
+  <div class="sg7m26-card">
+    <div class="sg7m26-label"><span class="sg7m26-step">4</span>वेळ निवडा</div>
+    <select id="sg7m26Time" class="sg7m26-control">
+      <option value="30">वेळ: 30 मिनिटे</option>
+      <option value="45" selected="">वेळ: 45 मिनिटे</option>
+      <option value="60">वेळ: 60 मिनिटे</option>
+      <option value="90">वेळ: 90 मिनिटे</option>
+    </select>
+  </div>
+
+  <div class="sg7m26-card sg7m26-full">
+    <div class="sg7m26-label"><span class="sg7m26-step">5</span>पेपर / PDF चा प्रकार निवडा</div>
+    <div class="sg7m26-modeTabs">
+      <button type="button" class="sg7m26-tabBtn sg7m26-active" data-mode="qcas">📝 प्रश्न-कम-उत्तरपत्रिका (Question Cum Answer Sheet)</button>
+      <button type="button" class="sg7m26-tabBtn" data-mode="qp">📄 फक्त प्रश्नपत्रिका (Question Paper Only)</button>
     </div>
-    <div class="sg7m26-card">
-     <div class="sg7m26-label"><span class="sg7m26-step">3</span>एकूण गुण निवडा</div>
-     <div class="sg7m26-markTabs" role="group" aria-label="एकूण गुण">
-      <button type="button" class="sg7m26-markBtn sg7m26-active" data-marks="15" aria-pressed="true">15 गुण</button>
-      <button type="button" class="sg7m26-markBtn" data-marks="20" aria-pressed="false">20 गुण</button>
-      <button type="button" class="sg7m26-markBtn" data-marks="30" aria-pressed="false">30 गुण</button>
-     </div>
-     <p class="sg7m26-hint" id="sg7m26Blueprint">रचना: 15 × 1 गुण = 15 गुण</p>
+  </div>
+
+  <div class="sg7m26-card sg7m26-full">
+    <div class="sg7m26-lesson-head">
+      <div class="sg7m26-label" style="margin:0"><span class="sg7m26-step">6</span>एक किंवा अनेक प्रकरणे निवडा (भाग 1 व 2 – सर्व 15 प्रकरणे)</div>
+      <button type="button" id="sg7m26SelectAll" class="sg7m26-selectall">दिसणारे सर्व निवडा / काढा</button>
     </div>
-    <div class="sg7m26-card">
-     <div class="sg7m26-label"><span class="sg7m26-step">4</span>वेळ निवडा</div>
-     <select id="sg7m26Time" class="sg7m26-control">
-      <option value="20">20 मिनिटे</option><option value="30" selected>30 मिनिटे</option><option value="40">40 मिनिटे</option><option value="60">60 मिनिटे</option>
-     </select>
-     <p class="sg7m26-hint">वेळ शिक्षक आपल्या चाचणीनुसार बदलू शकतात.</p>
+    <div class="sg7m26-catTabs" id="sg7m26CatTabs">
+      <button type="button" class="sg7m26-catBtn sg7m26-catOn" data-cat="all">सर्व (15)</button>
+      <button type="button" class="sg7m26-catBtn" data-cat="s1">प्रथम सत्र (पाठ 1 ते 8)</button>
+      <button type="button" class="sg7m26-catBtn" data-cat="s2">द्वितीय सत्र (पाठ 9 ते 15)</button>
     </div>
-    <div class="sg7m26-card sg7m26-full">
-     <div class="sg7m26-label"><span class="sg7m26-step">5</span>प्रश्नपत्रिकेचा प्रकार निवडा</div>
-     <div class="sg7m26-modeTabs">
-      <button type="button" class="sg7m26-tabBtn sg7m26-active" data-mode="qp" aria-pressed="true">📄 फक्त प्रश्नपत्रिका (Question Paper Only)</button>
-      <button type="button" class="sg7m26-tabBtn" data-mode="qcas" aria-pressed="false">📝 प्रश्न-कम-उत्तरपत्रिका (Question Cum Answer Sheet)</button>
-     </div>
-    </div>
-    <div class="sg7m26-card sg7m26-full">
-     <div class="sg7m26-lessonHead">
-      <div class="sg7m26-label" style="margin:0"><span class="sg7m26-step">6</span>घटक / पाठ निवडा (प्रथम व द्वितीय सत्र - सर्व 15 घटक)</div>
-      <button type="button" id="sg7m26SelectAll" class="sg7m26-selectAll">सर्व निवडा / काढा</button>
-     </div>
-     <div class="sg7m26-catTabs" id="sg7m26CatTabs">
-      <button type="button" class="sg7m26-catBtn sg7m26-catOn" data-cat="all">सर्व घटक (15)</button>
-      <button type="button" class="sg7m26-catBtn" data-cat="p1">प्रथम सत्र (8)</button>
-      <button type="button" class="sg7m26-catBtn" data-cat="p2">द्वितीय सत्र (7)</button>
-     </div>
-     <div id="sg7m26Lessons" class="sg7m26-lessons"></div>
-    </div>
-    <div class="sg7m26-card sg7m26-full">
-     <div class="sg7m26-label"><span class="sg7m26-step">7</span>समाविष्ट करावयाचे प्रश्नप्रकार</div>
-     <div class="sg7m26-typeGrid" id="sg7m26TypeFilters">
-      <label class="sg7m26-type"><input type="checkbox" value="mcq" checked> बहुपर्यायी</label>
-      <label class="sg7m26-type"><input type="checkbox" value="fill" checked> रिकाम्या जागा / थेट उत्तर</label>
-      <label class="sg7m26-type"><input type="checkbox" value="truefalse" checked> बरोबर / चूक</label>
-      <label class="sg7m26-type"><input type="checkbox" value="solve" checked> उदाहरणे सोडवा</label>
-      <label class="sg7m26-type"><input type="checkbox" value="short" checked> लघुउत्तरी / संकल्पना</label>
-      <label class="sg7m26-type"><input type="checkbox" value="match" checked> जोड्या / जुळणी</label>
-      <label class="sg7m26-type"><input type="checkbox" value="construction" checked> रचना / कौशल्य</label>
-     </div>
-     <p class="sg7m26-hint">टीप: निवडलेल्या प्रश्नप्रकारांनुसार प्रश्न मिळाले नाहीत, तर आणखी प्रश्नप्रकार निवडा.</p>
-    </div>
-   </div>
-   <div class="sg7m26-actions">
-    <button type="button" id="sg7m26Generate" class="sg7m26-btn sg7m26-generate">📄 प्रश्नपत्रिका तयार करा</button>
-    <button type="button" id="sg7m26Key" class="sg7m26-btn sg7m26-keyBtn" disabled>🔑 उत्तरतालिका दाखवा / लपवा</button>
-    <button type="button" id="sg7m26Preview" class="sg7m26-btn sg7m26-previewBtn" disabled>👁️ Preview पाहा</button>
-    <button type="button" id="sg7m26Print" class="sg7m26-btn sg7m26-printBtn" disabled>🖨️ Print / Save PDF</button>
-   </div>
-   <div id="sg7m26Status" class="sg7m26-status" role="status" aria-live="polite"></div>
-   <div class="sg7m26-sourceNote"><strong>स्रोत व अचूकतेबाबत सूचना:</strong> सर्व 15 घटक निवडण्यासाठी उपलब्ध आहेत. प्रश्नसंचात PDF मधील वाचनीय मजकूराधारित प्रश्न, उदाहरणे आणि उत्तरतालिकेने पुष्टी केलेली उत्तरे वापरली आहेत. आकृती/स्कॅनवर अवलंबून किंवा PDF मधील चिन्हे/अपूर्णांक अस्पष्ट असलेले प्रश्न अंदाजाने भरलेले नाहीत. त्यामुळे हा संपूर्ण 251 पानांचा प्रश्नसंच जसाच्या तसा पुनर्मुद्रित करणारा संच नसून, त्या 15 घटकांवर आधारित निवडक प्रश्नांचा जनरेटर आहे.</div>
-  </section>
-  <section id="sg7m26PreviewArea" class="sg7m26-previewArea">
-   <div class="sg7m26-previewBar">
-    <button type="button" class="sg7m26-miniTab sg7m26-active" data-view="paper">📄 प्रश्नपत्रिका</button>
-    <button type="button" class="sg7m26-miniTab" data-view="key">🔑 उत्तरतालिका</button>
-   </div>
-   <div id="sg7m26Pages" class="sg7m26-pages"></div>
-  </section>
- </div>
- <p class="sg7m26-footnote">SmartGuruji | शिक्षकांसाठी शैक्षणिक साधन | प्रश्न व उत्तरे: दिलेला इयत्ता 7 वी गणित LBA PDF</p>
+    <div class="sg7m26-lessons" id="sg7m26Lessons"></div>
+  </div>
 </div>
+
+<div class="sg7m26-actions">
+  <button type="button" id="sg7m26Generate" class="sg7m26-btn sg7m26-generate">📄 पेपर तयार करा</button>
+  <button type="button" id="sg7m26Key" class="sg7m26-btn sg7m26-key" disabled="">🔑 उत्तरतालिका दाखवा / लपवा</button>
+  <button type="button" id="sg7m26Preview" class="sg7m26-btn sg7m26-preview" disabled="">👁️ Preview पाहा</button>
+  <button type="button" id="sg7m26Print" class="sg7m26-btn sg7m26-print" disabled="">🖨️ Print / Save PDF</button>
+</div>
+<div id="sg7m26Status" class="sg7m26-status"></div>
+</section>
+
+<section id="sg7m26PreviewArea" class="sg7m26-previewArea">
+  <div class="sg7m26-previewBar">
+    <button type="button" class="sg7m26-miniTab sg7m26-active" data-mode="qcas">📝 Question Cum Answer Sheet</button>
+    <button type="button" class="sg7m26-miniTab" data-mode="qp">📄 Question Paper Only</button>
+  </div>
+  <div id="sg7m26Paper" class="sg7m26-sheet"></div>
+</section>
+</div>
+</div>
+
 <script>
 (function(){
-'use strict';
-function initSg7Math26(){
- const root=document.getElementById('sg7MathLba26Root');
- if(!root || root.dataset.ready==='1') return;
- root.dataset.ready='1';
- const $=(id)=>root.querySelector('#'+id);
- const DB=[
-  {id:1,part:'p1',title:'आपल्या सभोवतालच्या मोठ्या संख्या',pages:'प्रश्न पृ. 1-6',one:[
-   {type:'mcq',q:'146 ची दशक स्थानापर्यंतची अंदाजे किंमत कोणती?',options:['140','150','200','100'],a:'150'},
-   {type:'fill',q:'1 कि.मी. = किती मीटर?',a:'1000 मीटर'}
-  ],two:[
-   {type:'solve',q:'खालील संख्यांची सहस्त्र स्थानापर्यंतची अंदाजे किंमत लिहा: (अ) 45,601  (ब) 6,56,400.',a:'(अ) 46,000  (ब) 6,56,000.',work:3}
-  ]},
-  {id:2,part:'p1',title:'अंकगणिती पदावल्या',pages:'प्रश्न पृ. 7-13',one:[
-   {type:'mcq',q:'“सहा मध्ये तीन मिळविले” या विधानाचे अंकगणिती रूप कोणते?',options:['6 + 3','6 - 3','6 × 3','6 ÷ 3'],a:'6 + 3'},
-   {type:'mcq',q:'10 + 2 ची किंमत किती?',options:['13','12','10','5'],a:'12'}
-  ],two:[
-   {type:'solve',q:'खालील पदावल्यांची उत्तरे लिहा: (अ) −10 + 25 + 3  (ब) 5 − (2 − 10) ही पदावली कंसाशिवाय लिहा.',a:'(अ) 18  (ब) 5 − 2 + 10.',work:3}
-  ]},
-  {id:3,part:'p1',title:'बिंदूच्या पलीकडे डोकावणे',pages:'प्रश्न पृ. 14-20',one:[
-   {type:'mcq',q:'पाच दशांश दर्शवणारी दशांश संख्या कोणती?',options:['0.05','0.5','5.0','0.005'],a:'0.5'},
-   {type:'mcq',q:'45/100 चे दशांश रूप कोणते?',options:['4.5','0.45','0.045','45.0'],a:'0.45'}
-  ],two:[
-   {type:'solve',q:'खालील उदाहरणे सोडवा: (अ) 12.45 + 5.25  (ब) 18.5 − 9.25.',a:'(अ) 17.70  (ब) 9.25.',work:3}
-  ]},
-  {id:4,part:'p1',title:'बीजगणिती पदावल्या',pages:'प्रश्न पृ. 21-30',one:[
-   {type:'mcq',q:'अरुणचे वय a वर्षे आहे. निधी त्याच्यापेक्षा 3 वर्षांनी मोठी आहे. निधीचे वय दर्शवणारी बीजगणिती राशी कोणती?',options:['a − 3','a + 3','3a','a ÷ 3'],a:'a + 3'},
-   {type:'mcq',q:'प्रत्येकी 2 काड्या लागणाऱ्या n “L” आकारांच्या रचना करण्यासाठी एकूण काड्या किती लागतील?',options:['2 + n','n − 2','2n','n ÷ 2'],a:'2n'}
-  ],two:[
-   {type:'solve',q:'बीजगणिती राशीचे सरळरूप द्या: 3(2a − 10b) + 2a.',a:'3(2a − 10b) + 2a = 6a − 30b + 2a = 8a − 30b.',work:3}
-  ]},
-  {id:5,part:'p1',title:'समांतर आणि छेदक रेषा',pages:'प्रश्न पृ. 31-45',one:[
-   {type:'mcq',q:'दोन रेषा एकमेकांना लंब असतील, तर तयार होणाऱ्या कोनाचे माप किती?',options:['60°','90°','120°','45°'],a:'90°'},
-   {type:'mcq',q:'दोन रेषा एकमेकांना छेदल्यावर तयार होणारे शिरोविरुद्ध कोन कसे असतात?',options:['नेहमी असमान','काहीवेळा समान','नेहमी समान','कोन तयार होत नाहीत'],a:'नेहमी समान'}
-  ],two:[
-   {type:'solve',q:'खालील कोनांची मापे लिहा: (अ) रेषीय जोडीतील एक कोन 45° असल्यास दुसरा कोन किती? (ब) दोन कोन मिळून सरळ रेषा तयार करतात. एका कोनाचे माप 110° असल्यास दुसऱ्या कोनाचे माप किती?',a:'(अ) 180° − 45° = 135°. (ब) 180° − 110° = 70°.',work:3}
-  ]},
-  {id:6,part:'p1',title:'संख्यांशी खेळ',pages:'प्रश्न पृ. 46-52',one:[
-   {type:'fill',q:'1, 2, 3, 4, 5, 8, 13, 21, 34, ... या क्रमातील पुढील संख्या लिहा.',a:'55'},
-   {type:'mcq',q:'n व्या सम संख्येसाठी बीजगणिती रूप कोणते?',options:['n','2n','n + 2','n ÷ 2'],a:'2n'}
-  ],two:[
-   {type:'solve',q:'फिबोनाची क्रमातील 987 आणि 1597 नंतर येणाऱ्या पुढील दोन संख्या लिहा.',a:'2584 आणि 4181.',work:2}
-  ]},
-  {id:7,part:'p1',title:'तीन छेदक रेषांची कहाणी',pages:'प्रश्न पृ. 53-60',one:[
-   {type:'mcq',q:'त्रिकोणाच्या तीन अंतर्गत कोनांची बेरीज किती असते?',options:['90°','180°','270°','360°'],a:'180°'},
-   {type:'mcq',q:'तीन समान भुजा असलेल्या त्रिकोणाला काय म्हणतात?',options:['विषमभुज त्रिकोण','समद्विभुज त्रिकोण','समभुज त्रिकोण','काटकोन त्रिकोण'],a:'समभुज त्रिकोण'}
-  ],two:[
-   {type:'short',q:'समभुज त्रिकोणातील प्रत्येक कोनाचे माप लिहा आणि तीन कोनांची बेरीज दाखवा.',a:'प्रत्येक कोन 60°. म्हणून 60° + 60° + 60° = 180°.',work:2}
-  ]},
-  {id:8,part:'p1',title:'अपूर्णांकांवरील क्रिया',pages:'प्रश्न पृ. 61-65',one:[
-   {type:'mcq',q:'आयताचे क्षेत्रफळ काढण्याचे सूत्र कोणते?',options:['लांबी × उंची','उंची × रुंदी','लांबी × रुंदी','लांबी × रुंदी × उंची'],a:'लांबी × रुंदी'},
-   {type:'fill',q:'गुणाकारात एखादी संख्या 0 असेल, तर गुणाकार ______ मिळतो.',a:'शून्य'}
-  ],two:[
-   {type:'match',q:'जोड्या जुळवा: (अ) गुण्य × गुणक  (ब) भाज्य ÷ भाजक.',a:'(अ) गुणाकार  (ब) भागाकार.',work:2}
-  ]},
-  {id:9,part:'p2',title:'भौमितिक जुळ्या आकृती (Geometric Twins)',pages:'प्रश्न पृ. 66-73',one:[
-   {type:'mcq',q:'एकरूप आकृत्यांमध्ये काय समान असते?',options:['फक्त आकार','फक्त आकारमान','आकार आणि आकारमान','फक्त बाजूंची संख्या'],a:'आकार आणि आकारमान'},
-   {type:'truefalse',q:'दोन चौरसांच्या बाजू समान असतील, तर ते एकरूप असतात.',a:'बरोबर'}
-  ],two:[
-   {type:'short',q:'△ABC ≅ △PQR असल्यास अनुरूप शिरोबिंदूंच्या जोड्या लिहा.',a:'A ↔ P, B ↔ Q, C ↔ R.',work:2}
-  ]},
-  {id:10,part:'p2',title:'पूर्णांकांवरील क्रिया',pages:'प्रश्न पृ. 74-80',one:[
-   {type:'mcq',q:'धन पूर्णांक, ऋण पूर्णांक आणि शून्य यांच्या समूहाला काय म्हणतात?',options:['नैसर्गिक संख्या','पूर्णांक','अपूर्णांक','दशांश संख्या'],a:'पूर्णांक'},
-   {type:'mcq',q:'−3 × 2 = किती?',options:['−6','+6','−5','+5'],a:'−6'}
-  ],two:[
-   {type:'solve',q:'एक पाणबुडी समुद्रसपाटीच्या −120 मीटर खाली आहे. ती 45 मीटरने वर आली, तर तिची सध्याची स्थिती शोधा.',a:'−120 + (+45) = −75 मीटर. पाणबुडीची सध्याची स्थिती समुद्रसपाटीपासून 75 मीटर खाली आहे.',work:2}
-  ]},
-  {id:11,part:'p2',title:'सामायिक आधार शोधणे',pages:'प्रश्न पृ. 81-88',one:[
-   {type:'mcq',q:'4 चे अवयव कोणते?',options:['1, 2, 4','1, 2, 3','2, 4, 8','1, 4, 8'],a:'1, 2, 4'},
-   {type:'mcq',q:'90 चे मूळ अवयवांत रूपांतर कोणते?',options:['2 × 3 × 3 × 5','2 × 2 × 3 × 5','3 × 3 × 5','2 × 5 × 5'],a:'2 × 3 × 3 × 5'}
-  ],two:[
-   {type:'solve',q:'36 मीटर आणि 48 मीटर लांबीच्या दोन दोऱ्या समान लांबीच्या तुकड्यांमध्ये कापायच्या आहेत. प्रत्येक तुकड्याची जास्तीत जास्त लांबी किती असेल?',a:'36 आणि 48 यांचा म.सा.वि. (HCF) = 12. म्हणून प्रत्येक तुकड्याची जास्तीत जास्त लांबी 12 मीटर.',work:3}
-  ]},
-  {id:12,part:'p2',title:'बिंदूच्या पलीकडे आणखी एक नजर',pages:'प्रश्न पृ. 89-94',one:[
-   {type:'mcq',q:'43/100 चे दशांश रूप कोणते?',options:['4.3','0.43','0.043','43.0'],a:'0.43'},
-   {type:'fill',q:'9.5 ÷ 4 = ______.',a:'2.375'}
-  ],two:[
-   {type:'solve',q:'756 ÷ 36 = 21 दिले असता खालील भागाकार शोधा: (अ) 75.6 ÷ 3.6  (ब) 7.56 ÷ 0.36.',a:'(अ) 21  (ब) 21.',work:2}
-  ]},
-  {id:13,part:'p2',title:'बिंदूची जोडणी (Connecting the Dots)',pages:'प्रश्न पृ. 95-100',one:[
-   {type:'mcq',q:'5, 6, 7, 4, 3 यांची सरासरी (Mean) किती?',options:['24','25','21','5'],a:'5'},
-   {type:'mcq',q:'श्रेणी (Range) ही कोणत्या दोन मूल्यांमधील फरक आहे?',options:['कमाल मूल्य − किमान मूल्य','किमान मूल्य − कमाल मूल्य','कमाल मूल्य − कमाल मूल्य','किमान मूल्य − किमान मूल्य'],a:'कमाल मूल्य − किमान मूल्य'}
-  ],two:[
-   {type:'short',q:'रवीची गुणश्रेणी 75 ते 80 आणि श्यामची 68 ते 78 आहे. कोणाची गुणांची श्रेणी जास्त आहे? गणना दाखवा.',a:'रवीची श्रेणी = 80 − 75 = 5. श्यामची श्रेणी = 78 − 68 = 10. त्यामुळे श्यामची श्रेणी जास्त आहे.',work:3}
-  ]},
-  {id:14,part:'p2',title:'रचना आणि फरशी जोडणी (Construction & Tiling)',pages:'प्रश्न पृ. 101-108',one:[
-   {type:'mcq',q:'अचूक भौमितिक आकृत्या तयार करण्यासाठी कोणती साधने वापरण्यास परवानगी आहे?',options:['कोनमापक आणि खोडरबर','फक्त पट्टी आणि कंपास','सेट स्क्वेअर आणि कोनमापक','फक्त पेन्सिल आणि खोडरबर'],a:'फक्त पट्टी आणि कंपास'},
-   {type:'fill',q:'360° कोनाचे 8 समान भाग केल्यास प्रत्येक कोनाचे माप ______ असेल.',a:'45°'}
-  ],two:[
-   {type:'construction',q:'रेषाखंड XY चा लंबदुभाजक तयार करण्याच्या मूलभूत पायऱ्या स्पष्ट करा.',a:'(1) रेषाखंड XY काढा. (2) X केंद्र घेऊन XY च्या अर्ध्या लांबीपेक्षा जास्त त्रिज्येने रेषेच्या वर व खाली कमानी काढा. (3) तीच त्रिज्या घेऊन Y केंद्रातून कमानी काढा. (4) कमानींचे छेदनबिंदू सरळ रेषेने जोडा. मिळणारी रेषा XY चा लंबदुभाजक असते.',work:5}
-  ]},
-  {id:15,part:'p2',title:'अज्ञात राशी शोधणे',pages:'प्रश्न पृ. 109-114',one:[
-   {type:'mcq',q:'दोन बीजगणिती राशी समान असल्याचे दर्शवणाऱ्या विधानाला काय म्हणतात?',options:['क्रमवारी','मध्यांक','समीकरण','विचलन'],a:'समीकरण'},
-   {type:'fill',q:'2y = 60 असल्यास y = ______.',a:'30'}
-  ],two:[
-   {type:'solve',q:'समीकरण सोडवा: 3u − 7 = 2u + 3.',a:'3u − 7 = 2u + 3; 3u − 2u = 3 + 7; म्हणून u = 10.',work:3}
-  ]}
- ];
- let marks=15, mode='qp', activeCategory='all', generated=[], keyVisible=false, currentView='paper', paperMade=false;
- const typeLabels={mcq:'बहुपर्यायी',fill:'रिकाम्या जागा / थेट उत्तर',truefalse:'बरोबर / चूक',solve:'उदाहरणे सोडवा',short:'लघुउत्तरी / संकल्पना',match:'जोड्या / जुळणी',construction:'रचना / कौशल्य'};
- const blueprints={15:{one:15,two:0},20:{one:10,two:5},30:{one:10,two:10}};
- function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
- function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- function selectedUnits(){return DB.filter(u=>{const el=root.querySelector('#sg7m26Lesson'+u.id);return el&&el.checked;});}
- function selectedTypes(){return Array.from(root.querySelectorAll('#sg7m26TypeFilters input:checked')).map(x=>x.value);}
- function typeAllowed(q,types){return types.includes(q.type);}
- function renderLessons(){
-  const box=$('sg7m26Lessons');
-  box.innerHTML='';
-  const p1=DB.filter(x=>x.part==='p1'),p2=DB.filter(x=>x.part==='p2');
-  function addPart(title,arr){const h=document.createElement('div');h.className='sg7m26-partTitle';h.textContent=title;box.appendChild(h);arr.forEach(u=>{
-   const label=document.createElement('label');label.className='sg7m26-lesson';
-   label.innerHTML='<input type="checkbox" id="sg7m26Lesson'+u.id+'" checked><span><strong>घटक '+String(u.id).padStart(2,'0')+'.</strong> '+esc(u.title)+'<small>'+esc(u.pages)+'</small></span>';
-   box.appendChild(label);
-  });}
-  addPart('प्रथम सत्र - 8 घटक',p1);addPart('द्वितीय सत्र - 7 घटक',p2);
- }
- function setStatus(message,kind){const s=$('sg7m26Status');s.textContent=message;s.className='sg7m26-status '+(kind==='ok'?'sg7m26-ok':'sg7m26-warn');}
- function updateBlueprint(){const b=blueprints[marks];$('sg7m26Blueprint').textContent='रचना: '+(b.one?b.one+' × 1 गुण':'')+(b.one&&b.two?' + ':'')+(b.two?b.two+' × 2 गुण':'')+' = '+marks+' गुण (जनरेटरची रचना; अधिकृत नमुना नाही)';}
- function invalidatePaper(){if(!paperMade)return;paperMade=false;generated=[];keyVisible=false;$('sg7m26Key').disabled=true;$('sg7m26Preview').disabled=true;$('sg7m26Print').disabled=true;$('sg7m26PreviewArea').style.display='none';$('sg7m26Pages').innerHTML='';}
- function setMarks(n){const next=Number(n);if(next!==marks&&paperMade){invalidatePaper();setStatus('गुणांची निवड बदलली आहे. नवीन प्रश्नपत्रिका तयार करा.','warn');}marks=next;root.querySelectorAll('[data-marks]').forEach(b=>{const on=Number(b.dataset.marks)===marks;b.classList.toggle('sg7m26-active',on);b.setAttribute('aria-pressed',on?'true':'false');});updateBlueprint();}
- function setMode(m){mode=m;root.querySelectorAll('[data-mode]').forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle('sg7m26-active',on);b.setAttribute('aria-pressed',on?'true':'false');});if(paperMade)renderPreview();}
- function candidatePool(units,field,types){return units.map(u=>({unit:u,items:shuffle(u[field].filter(q=>typeAllowed(q,types)))})).filter(x=>x.items.length);}
- function roundRobinPick(pool,count){
-  const out=[];let cursor=0,stalled=0;
-  const lists=pool.map(x=>({unit:x.unit,items:x.items.slice()}));
-  while(out.length<count&&stalled<lists.length){if(!lists.length)break;const x=lists[cursor%lists.length];if(x.items.length){out.push({unit:x.unit,q:x.items.shift()});stalled=0;}else stalled++;cursor++;}
-  return out;
- }
- function onePick(units,count,types){const pool=candidatePool(units,'one',types);return roundRobinPick(pool,count);}
- function twoPick(units,count,types){const pool=candidatePool(units,'two',types);return roundRobinPick(pool,count);}
- function composePaper(){
-  const units=selectedUnits(),types=selectedTypes(),bp=blueprints[marks];
-  if(!units.length){setStatus('किमान एक घटक निवडा.','warn');return false;}
-  if(!types.length){setStatus('किमान एक प्रश्नप्रकार निवडा.','warn');return false;}
-  let one=[],two=[];
-  if(marks===15){
-   one=onePick(units,bp.one,types);
-   if(one.length<bp.one){setStatus('15 गुणांसाठी निवडलेल्या घटकांमधून 15 वेगळे एकगुणी प्रश्न मिळत नाहीत. आणखी घटक किंवा प्रश्नप्रकार निवडा.','warn');return false;}
-  }else if(marks===20){
-   if(units.length>=15){const shuffled=shuffle(units);one=shuffled.slice(0,10).map(u=>({unit:u,q:shuffle(u.one.filter(q=>typeAllowed(q,types)))[0]})).filter(x=>x.q);two=shuffled.slice(10,15).map(u=>({unit:u,q:shuffle(u.two.filter(q=>typeAllowed(q,types)))[0]})).filter(x=>x.q);}
-   else {one=onePick(units,bp.one,types);two=twoPick(units,bp.two,types);}
-   if(one.length<bp.one||two.length<bp.two){setStatus('20 गुणांसाठी 10 एकगुणी आणि 5 द्विगुणी प्रश्न आवश्यक आहेत. अधिक घटक किंवा प्रश्नप्रकार निवडा.','warn');return false;}
-  }else{
-   if(units.length>=15){const shuffled=shuffle(units);one=shuffled.slice(0,10).map(u=>({unit:u,q:shuffle(u.one.filter(q=>typeAllowed(q,types)))[0]})).filter(x=>x.q);const twoUnits=shuffled.slice(0,5).concat(shuffled.slice(10,15));two=twoUnits.map(u=>({unit:u,q:shuffle(u.two.filter(q=>typeAllowed(q,types)))[0]})).filter(x=>x.q);}
-   else {one=onePick(units,bp.one,types);two=twoPick(units,bp.two,types);}
-   if(one.length<bp.one||two.length<bp.two){setStatus('30 गुणांसाठी 10 एकगुणी व 10 द्विगुणी प्रश्न आवश्यक आहेत. किमान 10 घटक निवडा आणि सर्व प्रश्नप्रकार चालू ठेवा.','warn');return false;}
-  }
-  let items=one.map(x=>({...x,mark:1})).concat(two.map(x=>({...x,mark:2})));
-  let total=items.reduce((s,x)=>s+x.mark,0);
-  if(total!==marks){setStatus('प्रश्नपत्रिकेचे गुण जुळले नाहीत. पुन्हा तयार करा किंवा घटक/प्रकार निवडा.','warn');return false;}
-  generated=items.map((x,i)=>({...x,no:i+1}));paperMade=true;keyVisible=false;currentView='paper';
-  $('sg7m26Key').disabled=false;$('sg7m26Preview').disabled=false;$('sg7m26Print').disabled=false;
-  setStatus('प्रश्नपत्रिका तयार झाली. '+generated.length+' प्रश्न, एकूण '+total+' गुण. निवडलेल्या घटकांवर आधारित प्रश्न समाविष्ट केले आहेत.','ok');
-  renderPreview();$('sg7m26PreviewArea').style.display='block';$('sg7m26PreviewArea').scrollIntoView({behavior:'smooth',block:'start'});return true;
- }
- function questionCost(item){if(item.q.type==='construction')return 86;if(item.mark===2)return 53;return 28;}
- function paginate(items){const pages=[];let page=[],height=0,limit=195;items.forEach(it=>{const cost=questionCost(it)+(mode==='qcas'?(it.mark===2?15:7):0);if(page.length&&height+cost>limit){pages.push(page);page=[];height=0;}page.push(it);height+=cost;});if(page.length)pages.push(page);return pages;}
- function paperHeader(pageIndex,pageCount){
-  const school=esc($('sg7m26School').value.trim()||'शाळेचे नाव : ____________________________________');
-  const test=esc($('sg7m26Test').value.trim()||'अध्ययन निष्पत्ती आधारित मूल्यमापन');
-  const time=esc($('sg7m26Time').value)+' मिनिटे';
-  const selected=selectedUnits().map(x=>x.id).join(', ');
-  return '<div class="sg7m26-paperHead"><p class="sg7m26-paperSchool">'+school+'</p><p class="sg7m26-paperTitle">इयत्ता 7 वी - गणित (मराठी माध्यम)</p><p class="sg7m26-paperSub">'+test+' | LBA / FA प्रश्नपत्रिका</p><div class="sg7m26-paperMeta"><span>एकूण गुण: '+marks+'</span><span>वेळ: '+time+'</span><span>शैक्षणिक वर्ष: 2026-27</span></div><div class="sg7m26-studentRow"><span>विद्यार्थ्याचे नाव: __________________________</span><span>अनुक्रमांक: __________</span><span>दिनांक: __________</span></div><div class="sg7m26-paperSub" style="margin-top:6px">घटक: '+esc(selected)+'</div></div>';
- }
- function renderQuestion(item){
-  const q=item.q;let h='<div class="sg7m26-question"><div class="sg7m26-qrow"><span class="sg7m26-qnum">'+item.no+'.</span><span class="sg7m26-qtext">'+esc(q.q)+'</span><span class="sg7m26-qmark">('+item.mark+' गुण)</span></div>';
-  if(q.options){h+='<div class="sg7m26-options">'+q.options.map((o,i)=>'<div class="sg7m26-option"><span>('+String.fromCharCode(97+i)+')</span><span>'+esc(o)+'</span></div>').join('')+'</div>';}
-  if(q.type==='truefalse'){h+='<div class="sg7m26-options"><div class="sg7m26-option">(अ) बरोबर</div><div class="sg7m26-option">(ब) चूक</div></div>';}
-  if(mode==='qcas'){
-   if(item.mark===1){h+='<div class="sg7m26-answerLine"><span>उत्तर:</span><span class="sg7m26-dots"></span></div>';}
-   else {const n=q.work||3;h+='<div class="sg7m26-writingLines">'+Array.from({length:n},()=>'<span></span>').join('')+'</div>';}
-  }
-  h+='</div>';return h;
- }
- function renderPaperPages(){
-  const chunks=paginate(generated);let html='';
-  chunks.forEach((chunk,i)=>{
-   html+='<article class="sg7m26-paperPage"><div class="sg7m26-paperPageContent">'+paperHeader(i,chunks.length);
-   if(i>0){html+='<div class="sg7m26-sectionTitle"><span>प्रश्नपत्रिका - पुढील पान</span><span>पान '+(i+1)+' / '+chunks.length+'</span></div>';}
-   let previousMark=null;
-   chunk.forEach(item=>{if(item.mark!==previousMark){const section=item.mark===1?'I. प्रत्येक प्रश्नास 1 गुण.':'II. खालील उदाहरणे सोडवा.';html+='<div class="sg7m26-sectionTitle"><span>'+section+'</span><span>'+item.mark+' गुण प्रत्येकी</span></div>';previousMark=item.mark;}html+=renderQuestion(item);});
-   html+='</div><div class="sg7m26-paperFooter"><span class="sg7m26-watermark">SmartGuruji</span><span>इयत्ता 7 वी गणित | पान '+(i+1)+' / '+chunks.length+'</span><span>शिक्षक वापरासाठी</span></div></article>';
-  });
-  return html;
- }
- function renderKeyPages(){
-  const entries=generated;const chunks=[];for(let i=0;i<entries.length;i+=8)chunks.push(entries.slice(i,i+8));
-  return chunks.map((chunk,pi)=>'<article class="sg7m26-paperPage sg7m26-keyPage"><div class="sg7m26-paperPageContent">'+paperHeader(pi,chunks.length)+'<h3 class="sg7m26-keyTitle">उत्तरतालिका - शिक्षकांसाठी</h3>'+chunk.map(it=>'<div class="sg7m26-keyItem"><div class="sg7m26-keyNum">'+it.no+'.</div><div><div>'+esc(it.q.q)+'</div><div class="sg7m26-keyAnswer">उत्तर: '+esc(it.q.a)+'</div></div></div>').join('')+'</div><div class="sg7m26-paperFooter"><span class="sg7m26-watermark">SmartGuruji</span><span>उत्तरतालिका | पान '+(pi+1)+' / '+chunks.length+'</span><span>शिक्षकांसाठी</span></div></article>').join('');
- }
- function renderPreview(){
-  const pages=$('sg7m26Pages');
-  if(!paperMade){pages.innerHTML='';return;}
-  if(currentView==='paper')pages.innerHTML=renderPaperPages();else pages.innerHTML=renderKeyPages();
-  root.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('sg7m26-active',b.dataset.view===currentView));
- }
- function printStyles(){return `<style>
- @page{size:A4 portrait;margin:7mm}
- *{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font-family:"Mukta","Noto Sans Devanagari","Nirmala UI",Mangal,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body{font-size:14px;line-height:1.42}.sg7m26-paperPage{position:relative;width:196mm;min-height:282mm;margin:0 auto 0;padding:10mm 11mm 15mm;border:2px solid #111;outline:1px solid #111;outline-offset:-5px;background:#fff;color:#000;box-shadow:none;break-after:page;page-break-after:always;overflow:visible}.sg7m26-paperPage:last-child{break-after:auto;page-break-after:auto}
- .sg7m26-paperHead{text-align:center;padding-bottom:7px;margin-bottom:8px;border-bottom:2px solid #111}.sg7m26-paperSchool{margin:0;color:#000;font-size:19px;font-weight:800}.sg7m26-paperTitle{margin:2px 0;color:#000;font-size:16px;font-weight:800}.sg7m26-paperSub{margin:2px 0;color:#111;font-size:12px;font-weight:700}.sg7m26-paperMeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:12px;font-weight:800}.sg7m26-studentRow{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px dashed #555;font-size:12px;font-weight:700}.sg7m26-sectionTitle{display:flex;justify-content:space-between;gap:8px;margin:8px 0 6px;padding-bottom:3px;border-bottom:1px solid #777;font-size:14px;font-weight:800}.sg7m26-question{margin:6px 0 7px;break-inside:avoid;page-break-inside:avoid}.sg7m26-qrow{display:flex;align-items:flex-start;gap:5px}.sg7m26-qnum{flex:0 0 auto;font-weight:800}.sg7m26-qtext{flex:1;font-weight:600}.sg7m26-qmark{flex:0 0 auto;padding-left:5px;font-size:11px;font-weight:800;white-space:nowrap}.sg7m26-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;margin:3px 0 2px 24px;font-size:12.5px}.sg7m26-option{display:flex;gap:5px;align-items:flex-start}.sg7m26-answerLine{display:flex;gap:7px;align-items:flex-end;margin:5px 0 2px 24px;font-size:11px}.sg7m26-dots{flex:1;min-width:35px;height:17px;border-bottom:1px dotted #444}.sg7m26-writingLines{margin:4px 0 3px 24px}.sg7m26-writingLines span{display:block;height:20px;border-bottom:1px dotted #777}.sg7m26-paperFooter{position:absolute;right:11mm;bottom:5mm;left:11mm;display:flex;justify-content:space-between;gap:8px;color:#555;font-size:9px;font-weight:700}.sg7m26-watermark{color:#64748b;font-style:italic;letter-spacing:.4px}.sg7m26-keyTitle{margin:0 0 10px;text-align:center;text-decoration:underline;font-size:17px;font-weight:800}.sg7m26-keyItem{display:grid;grid-template-columns:35px 1fr;gap:5px;margin:6px 0;padding-bottom:5px;border-bottom:1px dotted #aaa;break-inside:avoid}.sg7m26-keyNum,.sg7m26-keyAnswer{font-weight:700}
- </style>`;}
- function doPrint(){
-  if(!paperMade){setStatus('प्रथम प्रश्नपत्रिका तयार करा.','warn');return;}
-  const questionHtml=renderPaperPages();
-  const keyHtml=keyVisible?renderKeyPages():'';
-  const content=questionHtml+keyHtml;
-  const doc='<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>इयत्ता 7 वी गणित - प्रश्नपत्रिका</title><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">'+printStyles()+'</head><body>'+content+'<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},350);};window.onafterprint=function(){setTimeout(function(){window.close();},250);};<\/script></body></html>';
-  try{
-   const frame=document.createElement('iframe');frame.setAttribute('aria-hidden','true');frame.style.position='fixed';frame.style.right='0';frame.style.bottom='0';frame.style.width='1px';frame.style.height='1px';frame.style.border='0';frame.style.opacity='0';root.appendChild(frame);
-   const frameDoc=frame.contentWindow.document;frameDoc.open();frameDoc.write(doc);frameDoc.close();
-   setTimeout(()=>{try{frame.contentWindow.focus();frame.contentWindow.print();}catch(e){setStatus('या ब्राउझरमध्ये थेट Print सुरू झाले नाही. Preview उघडून Ctrl+P / Share > Print वापरा.','warn');}setTimeout(()=>{if(frame.parentNode)frame.parentNode.removeChild(frame);},1500);},600);
-  }catch(err){setStatus('Print सुरू करता आले नाही. Preview उघडून Ctrl+P / Share > Print वापरा.','warn');}
- }
- // Marks tabs
- root.querySelectorAll('[data-marks]').forEach(b=>b.addEventListener('click',()=>setMarks(b.dataset.marks)));
- // Paper mode tabs
- root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
- // Lesson category filters
- root.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{
-  activeCategory=b.dataset.cat;root.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('sg7m26-catOn',x===b));
-  DB.forEach(u=>{const el=$('sg7m26Lesson'+u.id);if(el)el.checked=activeCategory==='all'||u.part===activeCategory;});invalidatePaper();
- }));
- $('sg7m26SelectAll').addEventListener('click',()=>{const visible=DB.filter(u=>activeCategory==='all'||u.part===activeCategory);const shouldCheck=visible.some(u=>!$('sg7m26Lesson'+u.id).checked);visible.forEach(u=>$('sg7m26Lesson'+u.id).checked=shouldCheck);invalidatePaper();});
- root.querySelectorAll('#sg7m26TypeFilters input').forEach(el=>el.addEventListener('change',()=>{invalidatePaper();setStatus('प्रश्नप्रकाराची निवड बदलली आहे. नवीन प्रश्नपत्रिका तयार करा.','warn');}));
- $('sg7m26Generate').addEventListener('click',composePaper);
- $('sg7m26Key').addEventListener('click',()=>{if(!paperMade)return;keyVisible=!keyVisible;currentView=keyVisible?'key':'paper';renderPreview();$('sg7m26PreviewArea').style.display='block';});
- $('sg7m26Preview').addEventListener('click',()=>{if(!paperMade)return;$('sg7m26PreviewArea').style.display='block';$('sg7m26PreviewArea').scrollIntoView({behavior:'smooth',block:'start'});});
- $('sg7m26Print').addEventListener('click',doPrint);
- root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{currentView=b.dataset.view;renderPreview();}));
- $('sg7m26School').addEventListener('input',()=>{if(paperMade)renderPreview();});$('sg7m26Test').addEventListener('input',()=>{if(paperMade)renderPreview();});$('sg7m26Time').addEventListener('change',()=>{if(paperMade)renderPreview();});
- renderLessons();root.querySelectorAll('#sg7m26Lessons input').forEach(el=>el.addEventListener('change',()=>{invalidatePaper();setStatus('घटकांची निवड बदलली आहे. नवीन प्रश्नपत्रिका तयार करा.','warn');}));setMarks(15);setMode('qp');updateBlueprint();
+"use strict";
+function initSg7Mat26(){
+var root=document.getElementById("sg7MatLba26Root");
+if(!root||root.getAttribute("data-ready")==="1") return;
+root.setAttribute("data-ready","1");
+
+/* Clean inline SVGs for Class 7 Maths Diagram-Based Questions */
+var SVGS={
+  btn1000:'<svg viewBox="0 0 128 72" width="124" height="70" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="100" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/><text x="64" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">+1000</text></svg>',
+  gridExpr:'<svg viewBox="0 0 128 72" width="124" height="70" xmlns="http://www.w3.org/2000/svg"><g fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"><rect x="18" y="8" width="28" height="18"/><rect x="46" y="8" width="28" height="18"/><rect x="74" y="8" width="28" height="18"/><rect x="18" y="26" width="28" height="18"/><rect x="46" y="26" width="28" height="18"/><rect x="74" y="26" width="28" height="18"/><rect x="18" y="44" width="28" height="18"/><rect x="46" y="44" width="28" height="18"/><rect x="74" y="44" width="28" height="18"/></g><g font-size="11" font-weight="800" text-anchor="middle" fill="#0f172a"><text x="32" y="21">3</text><text x="60" y="21">4</text><text x="88" y="21">3</text><text x="32" y="39">4</text><text x="60" y="39">3</text><text x="88" y="39">4</text><text x="32" y="57">3</text><text x="60" y="57">4</text><text x="88" y="57">3</text></g></svg>',
+  decLine:'<svg viewBox="0 0 130 68" width="126" height="66" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="36" x2="120" y2="36" stroke="#0f172a" stroke-width="2"/><line x1="20" y1="28" x2="20" y2="44" stroke="#0f172a" stroke-width="2"/><line x1="65" y1="28" x2="65" y2="44" stroke="#0f172a" stroke-width="2"/><line x1="110" y1="28" x2="110" y2="44" stroke="#0f172a" stroke-width="2"/><circle cx="83" cy="36" r="4.5" fill="#dc2626"/><text x="20" y="56" text-anchor="middle" font-size="11" font-weight="800">1</text><text x="65" y="56" text-anchor="middle" font-size="11" font-weight="800">1.5</text><text x="110" y="56" text-anchor="middle" font-size="11" font-weight="800">2</text><text x="83" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">P</text></svg>',
+  matchTri:'<svg viewBox="0 0 130 68" width="126" height="66" xmlns="http://www.w3.org/2000/svg"><polygon points="20,54 38,16 56,54" fill="none" stroke="#b45309" stroke-width="2.5"/><polygon points="56,54 74,16 92,54" fill="none" stroke="#b45309" stroke-width="2.5"/><line x1="38" y1="16" x2="74" y2="16" stroke="#b45309" stroke-width="2.5"/><circle cx="38" cy="16" r="2.5" fill="#dc2626"/><circle cx="74" cy="16" r="2.5" fill="#dc2626"/></svg>',
+  parallel:'<svg viewBox="0 0 130 72" width="126" height="70" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="22" x2="118" y2="22" stroke="#0369a1" stroke-width="2.2"/><line x1="12" y1="50" x2="118" y2="50" stroke="#0369a1" stroke-width="2.2"/><line x1="42" y1="6" x2="88" y2="66" stroke="#dc2626" stroke-width="2.2"/><text x="64" y="18" font-size="10" font-weight="800">110°</text><text x="82" y="46" font-size="11" font-weight="800" fill="#dc2626">x</text><text x="14" y="18" font-size="10" font-weight="700">l</text><text x="14" y="46" font-size="10" font-weight="700">m</text></svg>',
+  magicSq:'<svg viewBox="0 0 128 72" width="124" height="70" xmlns="http://www.w3.org/2000/svg"><g fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"><rect x="26" y="6" width="24" height="20"/><rect x="50" y="6" width="24" height="20"/><rect x="74" y="6" width="24" height="20"/><rect x="26" y="26" width="24" height="20"/><rect x="50" y="26" width="24" height="20"/><rect x="74" y="26" width="24" height="20"/><rect x="26" y="46" width="24" height="20"/><rect x="50" y="46" width="24" height="20"/><rect x="74" y="46" width="24" height="20"/></g><g font-size="11" font-weight="800" text-anchor="middle"><text x="38" y="20">8</text><text x="62" y="20">1</text><text x="86" y="20">6</text><text x="38" y="40">3</text><text x="62" y="40" fill="#dc2626">?</text><text x="86" y="40">7</text><text x="38" y="60">4</text><text x="62" y="60">9</text><text x="86" y="60">2</text></g></svg>',
+  triExt:'<svg viewBox="0 0 130 72" width="126" height="70" xmlns="http://www.w3.org/2000/svg"><polygon points="22,56 54,14 86,56" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><line x1="86" y1="56" x2="120" y2="56" stroke="#15803d" stroke-width="2"/><text x="48" y="30" font-size="10" font-weight="800">50°</text><text x="28" y="51" font-size="10" font-weight="800">70°</text><text x="95" y="48" font-size="11" font-weight="800" fill="#dc2626">x</text></svg>',
+  fracBox:'<svg viewBox="0 0 128 70" width="124" height="68" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="14" width="22" height="42" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/><rect x="42" y="14" width="22" height="42" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/><rect x="64" y="14" width="22" height="42" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/><rect x="86" y="14" width="22" height="42" fill="#fff" stroke="#0369a1" stroke-width="1.8"/></svg>',
+  congTri:'<svg viewBox="0 0 130 70" width="126" height="68" xmlns="http://www.w3.org/2000/svg"><polygon points="10,56 34,14 58,56" fill="#fce7f3" stroke="#be185d" stroke-width="2"/><polygon points="72,56 96,14 120,56" fill="#fce7f3" stroke="#be185d" stroke-width="2"/><text x="34" y="48" text-anchor="middle" font-size="10" font-weight="800">ABC</text><text x="96" y="48" text-anchor="middle" font-size="10" font-weight="800">PQR</text></svg>',
+  intLine:'<svg viewBox="0 0 130 68" width="126" height="66" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="36" x2="122" y2="36" stroke="#0f172a" stroke-width="2"/><g font-size="10" font-weight="800" text-anchor="middle"><text x="18" y="52">-3</text><text x="41" y="52">-2</text><text x="64" y="52">-1</text><text x="87" y="52">0</text><text x="110" y="52">+1</text></g><circle cx="41" cy="36" r="4" fill="#dc2626"/><circle cx="110" cy="36" r="4" fill="#2563eb"/></svg>',
+  barChart:'<svg viewBox="0 0 130 70" width="126" height="68" xmlns="http://www.w3.org/2000/svg"><line x1="18" y1="56" x2="118" y2="56" stroke="#0f172a" stroke-width="2"/><line x1="18" y1="10" x2="18" y2="56" stroke="#0f172a" stroke-width="2"/><rect x="28" y="34" width="16" height="22" fill="#3b82f6"/><rect x="54" y="18" width="16" height="38" fill="#10b981"/><rect x="80" y="26" width="16" height="30" fill="#f59e0b"/><text x="36" y="66" text-anchor="middle" font-size="9" font-weight="800">A(4)</text><text x="62" y="66" text-anchor="middle" font-size="9" font-weight="800">B(8)</text><text x="88" y="66" text-anchor="middle" font-size="9" font-weight="800">C(6)</text></svg>',
+  bisector:'<svg viewBox="0 0 130 70" width="126" height="68" xmlns="http://www.w3.org/2000/svg"><line x1="16" y1="36" x2="114" y2="36" stroke="#0f172a" stroke-width="2.2"/><line x1="65" y1="10" x2="65" y2="62" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/><rect x="65" y="28" width="8" height="8" fill="none" stroke="#dc2626" stroke-width="1.5"/><text x="16" y="50" font-size="10" font-weight="800">A</text><text x="108" y="50" font-size="10" font-weight="800">B</text></svg>',
+  balance:'<svg viewBox="0 0 130 70" width="126" height="68" xmlns="http://www.w3.org/2000/svg"><polygon points="65,36 52,58 78,58" fill="#64748b"/><line x1="18" y1="36" x2="112" y2="36" stroke="#0f172a" stroke-width="3"/><rect x="20" y="16" width="34" height="18" rx="3" fill="#dbeafe" stroke="#1d4ed8"/><text x="37" y="29" text-anchor="middle" font-size="10" font-weight="800">x + 5</text><rect x="76" y="16" width="34" height="18" rx="3" fill="#dcfce7" stroke="#15803d"/><text x="93" y="29" text-anchor="middle" font-size="11" font-weight="800">12</text></svg>'
+};
+
+var DB={
+"1":{
+  sem:"s1", title:"आपल्या सभोवतालच्या मोठ्या संख्या",
+  mcq:[
+    ["एक अंकी सर्वात मोठी संख्या कोणती?",["9","5","10","8"],"A) 9"],
+    ["एक हजारामध्ये शंभराची संख्या किती असते?",["5","9","10","100"],"C) 10"],
+    ["अमेरिकन (आंतरराष्ट्रीय) संख्या पद्धतीमध्ये स्वल्पविराम ठेवण्यासाठी किती अंकांचा गट करतात?",["5","4","6","3"],"D) 3"],
+    ["एक लाखात असणाऱ्या शून्यांची संख्या किती?",["5","4","6","3"],"A) 5"],
+    ["146 ची दशक स्थानापर्यंतची अंदाजे किंमत किती?",["140","150","200","100"],"B) 150"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : 3587 ची सहस्र स्थानापर्यंतची अंदाजे किंमत ________ आहे.","4000"],
+    ["रिकामी जागा भरा : 1 कि.मी. = ________ मीटर.","1000"],
+    ["तुलना करा (<, >, =) : 1 कोटी ________ 10 मिलियन.","="],
+    ["भारतीय पद्धतीने स्वल्पविराम द्या : 700596","7,00,596"],
+    ["संख्या स्वरूपात लिहा : पाच लाख दहा.","5,00,010"]
+  ],
+  pic:[
+    {svg:"btn1000", q:"चित्रातील +1000 चे बटन वापरून 17000 ही संख्या दर्शवण्यासाठी ते बटन किती वेळा दाबावे लागेल?", ans:"17 वेळा (17 × 1000 = 17000)."}
+  ],
+  m2:[
+    ["सहस्र स्थानापर्यंत अंदाजे किंमत लिहा : (1) 45,601  (2) 27,301","(1) 46,000  (2) 27,000"],
+    ["भारतीय पद्धतीने स्वल्पविराम देऊन अंकांत लिहा : आठ लाख सव्वीस हजार नऊशे दहा.","8,26,910"],
+    ["दोन अंकी सर्वात मोठ्या संख्येतून 1 वजा केल्यास कोणती संख्या मिळते?","99 - 1 = 98."],
+    ["सोप्या पद्धतीने गुणाकार करा : 200 × 724","2 × 724 × 100 = 1,44,800."]
+  ],
+  m3:[
+    ["सर्वात मोठ्या तीन-अंकी संख्येत सर्वात मोठी दोन-अंकी संख्या मिळवून त्यातून सर्वात मोठी तीन-अंकी संख्या वजा केल्यास कोणती संख्या मिळेल?","(999 + 99) - 999 = 99."],
+    ["5254 आणि 3796 यांची वास्तविक बेरीज आणि सहस्र स्थानापर्यंतची अंदाजे बेरीज काढा.","वास्तविक बेरीज = 5254 + 3796 = 9050; अंदाजे बेरीज = 5000 + 4000 = 9000."],
+    ["सोप्या पद्धतीने गुणाकार करा : (1) 100 × 24 × 9  (2) 5 × 125 × 50","(1) 21,600  (2) 31,250."]
+  ]
+},
+"2":{
+  sem:"s1", title:"अंकगणिती पदावल्या",
+  mcq:[
+    ["'सहा मध्ये तीन मिळवले' या विधानाचे अंकगणिती रूप कोणते?",["6 + 3","6 - 3","6 × 3","6 ÷ 3"],"A) 6 + 3"],
+    ["7 + 4 - 2 ची किंमत किती?",["5","6","8","9"],"D) 9"],
+    ["30 + (5 × 4) या पदावलीतील कंसातील पदावलीची किंमत किती?",["50","30","20","10"],"C) 20"],
+    ["83 - 14 या पदावलीतील पदे कोणती?",["83, 14","-83, 14","83, -14","-83, -14"],"C) 83, -14"],
+    ["5 - (2 - 10) ही पदावली कंसाशिवाय कशी लिहितात?",["5 - 2 - 10","5 - 2 + 10","5 + 2 - 10","5 + 2 + 10"],"B) 5 - 2 + 10"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : -10 + 25 + 3 या पदावलीची किंमत ________ आहे.","18"],
+    ["रिकामी जागा भरा : (5 - 2) × 7 = 5 × 7 - 2 × ________.","7"],
+    ["रिकामी जागा भरा : 27 - (8 + 3) = 27 - 8 ________ 3.","-"],
+    ["जोडी जुळवा : (1) 6 × 5 + 3  (2) 4 × 9 + 2 × 6","(1) 33  (2) 48"],
+    ["तुलना करा (<, >, =) : 10 + 2 ________ 7 + 1."," > "]
+  ],
+  pic:[
+    {svg:"gridExpr", q:"चित्रातील 3×3 चौकटीतील सर्व संख्यांची एकूण बेरीज पदावलीच्या रूपात काढा.", ans:"पाच वेळा 3 व चार वेळा 4 = (5 × 3) + (4 × 4) = 15 + 16 = 31."}
+  ],
+  m2:[
+    ["कंस काढून किंमत काढा : (1) (5 + 10) - 3  (2) 16 - (8 - 3)","(1) 15 - 3 = 12  (2) 16 - 8 + 3 = 11."],
+    ["नीताकडे ₹150 आहेत. तिने ₹40 ला बॅग व ₹25 ला पाण्याची बाटली घेतली, तर तिच्याकडे किती रुपये शिल्लक राहतील?","150 - (40 + 25) = 150 - 65 = ₹85."],
+    ["किंमत काढा : (1) 8 + 5 × 3  (2) 15 - 2 + 6","(1) 8 + 15 = 23  (2) 19."],
+    ["2, 5 आणि 3 या संख्यांसाठी वितरण गुणधर्म लिहा.","2 × (5 + 3) = (2 × 5) + (2 × 3) = 16."]
+  ],
+  m3:[
+    ["एका प्रदर्शनात प्रौढ व्यक्तींना ₹40 व लहान मुलांना ₹20 तिकीट दर आहे. 4 प्रौढ व 3 मुलांसाठी एकूण किती रक्कम लागेल?","(4 × 40) + (3 × 20) = 160 + 60 = ₹220."],
+    ["वितरण गुणधर्मानुसार गुणाकार करा : (1) 42 × 12  (2) 104 × 5","(1) 42 × (10 + 2) = 420 + 84 = 504  (2) (100 + 4) × 5 = 500 + 20 = 520."],
+    ["चार मित्रांनी प्रत्येकी ₹25 प्रमाणे 4 दोसा घेतले व वेटरला ₹10 टिप्स दिली, तर एकूण खर्च किती झाला?","(4 × 25) + 10 = 100 + 10 = ₹110."]
+  ]
+},
+"3":{
+  sem:"s1", title:"बिंदूच्या पलीकडे डोकावणे",
+  mcq:[
+    ["'पाच दशांश' दर्शविणारी दशांश संख्या कोणती?",["0.05","0.5","5.0","0.005"],"B) 0.5"],
+    ["45/100 चे दशांश रूप कोणते?",["4.5","0.45","45.0","0.045"],"B) 0.45"],
+    ["4.05 व 4.5 यांपैकी मोठी दशांश संख्या कोणती?",["4.05","4.5","दोन्ही समान","सांगता येत नाही"],"B) 4.5"],
+    ["250 ग्रॅम म्हणजे किती किलोग्रॅम?",["2.5 kg","25 kg","0.25 kg","0.025 kg"],"C) 0.25 kg"],
+    ["5.6 + 2.3 याची किंमत किती?",["7.9","8.9","6.9","7.8"],"A) 7.9"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : 56 मिलिमीटर = ________ सेंटीमीटर.","5.6"],
+    ["रिकामी जागा भरा : 325 सेंटीमीटर = ________ मीटर.","3.25"],
+    ["चूक की बरोबर ते लिहा : 0.20 आणि 0.2 समान आहेत.","बरोबर."],
+    ["चूक की बरोबर ते लिहा : 0.09 > 0.9.","चूक (0.09 < 0.9)."],
+    ["रूपांतर करा : 250 पैशांचे रुपयांत = ________ रुपये.","2.50"]
+  ],
+  pic:[
+    {svg:"decLine", q:"संख्यारेषेवरील लाल बिंदू P कोणत्या दशांश संख्येला दर्शवतो? (1.5 व 2 च्या दरम्यान)", ans:"1.7 (अंदाजे 1.70)."}
+  ],
+  m2:[
+    ["बेरीज व वजाबाकी करा : (1) 12.45 + 5.25  (2) 18.5 - 9.25","(1) 17.70  (2) 9.25."],
+    ["चढत्या क्रमाने लिहा : 0.2, 0.02, 0.22","0.02, 0.2, 0.22."],
+    ["4.56 मध्ये 5 चे स्थानमूल्य किती व 0.45 अक्षरांत कसे लिहितात?","5 चे स्थानमूल्य = 0.5 (5 दशांश); 0.45 = शून्य बिंदू चार पाच."],
+    ["पुढील तीन पदे लिहा : 4.4, 4.8, 5.2, ____, ____, ____","5.6, 6.0, 6.4."]
+  ],
+  m3:[
+    ["एका व्यापाऱ्याने 2.5 kg तांदूळ, 1.75 kg साखर आणि 0.5 kg गहू विकला, तर एकूण किती वजन विकले?","2.50 + 1.75 + 0.50 = 4.75 kg."],
+    ["रूपांतर करा : (1) 36 cm चे मीटरमध्ये  (2) 465 g चे kg मध्ये  (3) 134 mm चे cm मध्ये","(1) 0.36 m  (2) 0.465 kg  (3) 13.4 cm."],
+    ["चढत्या क्रमाने लिहा : 4.5, 4.05, 4.55, 4.005","4.005, 4.05, 4.5, 4.55."]
+  ]
+},
+"4":{
+  sem:"s1", title:"बैजिक पदावल्या",
+  mcq:[
+    ["बीजगणितात संख्या दर्शविण्यासाठी वापरल्या जाणाऱ्या अक्षरांना काय म्हणतात?",["चलपद","स्थिरांक","निश्चित संख्या","समीकरण"],"A) चलपद"],
+    ["अरुणचे वय 'a' वर्षे आहे. निधी त्याच्यापेक्षा 3 वर्षांनी मोठी आहे, तर निधीचे वय दर्शविणारी बैजिक राशी कोणती?",["a - 3","a + 3","3a","a/3"],"B) a + 3"],
+    ["'s' बाजू लांबी असलेल्या नियमित पंचकोनाच्या परिमितीचे सूत्र कोणते?",["4s","5s","6s","3s"],"B) 5s"],
+    ["5c + 3c + 10c या बैजिक राशीचे सरळरूप कोणते?",["18c","15c","18","8c + 10"],"A) 18c"],
+    ["m = 2 असल्यास 5m + 3 या बैजिक राशीची किंमत किती?",["10","13","25","16"],"B) 13"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : q बाजू असलेल्या चौरसाची परिमिती ________ आहे.","4q"],
+    ["रिकामी जागा भरा : k = 4 असल्यास 7k ची किंमत ________ आहे.","28"],
+    ["रिकामी जागा भरा : वितरण गुणधर्मानुसार 4(x + y) = ________.","4x + 4y"],
+    ["चूक की बरोबर ते लिहा : -(a - b) ही राशी -a + b ला समान आहे.","बरोबर."],
+    ["बैजिक राशी लिहा : एक संख्या 'y' पेक्षा 4 ने कमी आहे.","y - 4"]
+  ],
+  pic:[
+    {svg:"matchTri", q:"काड्यांच्या रचनेत 1 त्रिकोणास 3 काड्या व 2 जोडलेल्या त्रिकोणांस 5 काड्या लागतात, तर y त्रिकोणांसाठी बैजिक राशी लिहा.", ans:"2y + 1 (तपासा: y=1 -> 3, y=2 -> 5)."}
+  ],
+  m2:[
+    ["सरळरूप द्या : (1) 3(2a - 10b) + 2a  (2) p + p - (p + p)","(1) 8a - 30b  (2) 0."],
+    ["सोडवा : (40x + 75y) - (6x + 10y)","34x + 65y."],
+    ["सजातीय पदांच्या जोड्या ओळखा : 8x, 3y, 6y, 14x","(8x, 14x) आणि (3y, 6y)."],
+    ["m = 4 असल्यास 5m + 3 ची किंमत काढा.","5(4) + 3 = 20 + 3 = 23."]
+  ],
+  m3:[
+    ["पिठाची गिरणी सुरू करण्यास 10 सेकंद लागतात व प्रत्येक 1 kg धान्य दळण्यास 8 सेकंद लागतात. y kg धान्यासाठी राशी लिहा व 5 kg साठी एकूण वेळ काढा.","राशी = 10 + 8y; y = 5 साठी 10 + 8(5) = 50 सेकंद."],
+    ["सरळरूप द्या : (1) 4(x + y) - y - 4(x - y)  (2) 2(2x - 3) + 8x + 12","(1) 7y  (2) 12x + 6."],
+    ["बेरीज करा : (4d - 7c + 9) आणि (8c - 11 + 9d)","13d + c - 2."]
+  ]
+},
+"5":{
+  sem:"s1", title:"समांतर आणि छेदक रेषा",
+  mcq:[
+    ["जेव्हा दोन रेषा एकमेकींना लंब असतात तेव्हा तयार होणाऱ्या कोनाचे माप किती असते?",["60°","90°","120°","45°"],"B) 90°"],
+    ["दोन रेषा एकमेकींना छेदल्यावर तयार होणारे शिरोविरुद्ध कोन कसे असतात?",["नेहमी असमान","काहीवेळा समान","नेहमी समान","शून्य"],"C) नेहमी समान"],
+    ["रेषीय जोडी तयार करणाऱ्या दोन कोनांपैकी एक कोन 45° असेल, तर दुसरा कोन किती?",["135°","145°","90°","180°"],"A) 135°"],
+    ["छेदिकेने समांतर रेषांना छेदल्यावर तयार होणाऱ्या चार आंतरकोनांची बेरीज किती?",["360°","180°","720°","540°"],"A) 360°"],
+    ["एक रेषा दोन रेषांना वेगवेगळ्या बिंदूंवर छेदते तेव्हा तिला काय म्हणतात?",["लंबरेषा","समांतर रेषा","छेदिका","किरण"],"C) छेदिका"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : एका प्रतलावरील ज्या दोन रेषा एकमेकींना कधीच छेदत नाहीत त्यांना ________ रेषा म्हणतात.","समांतर"],
+    ["रिकामी जागा भरा : आयताच्या समोरासमोरील बाजू हे ________ रेषांचे उदाहरण आहे.","समांतर"],
+    ["चूक की बरोबर ते लिहा : रेषीय जोडीतील कोनांची बेरीज 180° असते.","बरोबर."],
+    ["चूक की बरोबर ते लिहा : काटकोनात छेदणाऱ्या दोन रेषांना लंब रेषा म्हणतात.","बरोबर."],
+    ["दोन कोन मिळून सरळ रेषा तयार करतात; एक कोन 110° असल्यास दुसरा कोन किती?","180° - 110° = 70°."]
+  ],
+  pic:[
+    {svg:"parallel", q:"चित्रात रेषा l व m समांतर असून एक संगत कोन 110° आहे, तर कोन x चे माप किती?", ans:"∠x = 110° (कारण समांतर रेषांमधील संगत कोन समान असतात)."}
+  ],
+  m2:[
+    ["एका बिंदूवर दोन रेषा एकमेकींना छेदतात व एक कोन 35° आहे, तर इतर तीन कोनांची मापे काढा.","145°, 35° आणि 145°."],
+    ["खालील उदाहरणांचे समांतर किंवा लंब रेषांत वर्गीकरण करा : (1) रेल्वे रूळ  (2) अक्षर 'T'","(1) समांतर रेषा  (2) लंब रेषा."],
+    ["छेदिकेच्या एकाच बाजूला असणाऱ्या दोन आंतरकोनांची बेरीज किती असते?","180° (पूरक कोन असतात)."],
+    ["दोन रेषा छेदून तयार झालेल्या कोनांपैकी ∠a = 115° असल्यास त्याचा रेषीय जोडीतील कोन ∠b किती?","∠b = 180° - 115° = 65°."]
+  ],
+  m3:[
+    ["दोन पूरक कोनांपैकी एक कोन दुसऱ्या कोनाच्या दुपटीपेक्षा 30° ने कमी आहे, तर दोन्ही कोनांची मापे काढा.","x + (2x - 30) = 180 => 3x = 210 => x = 70° आणि दुसरा कोन = 110°."],
+    ["जर रेषा l आणि m यांना छेदिका छेदून ∠a = 120° आणि संगत आंतरकोन ∠f = 70° असेल, तर रेषा समांतर आहेत का? कारण लिहा.","नाही, कारण छेदिकेच्या एकाच बाजूच्या आंतरकोनांची बेरीज 120° + 70° = 190° ≠ 180° आहे."],
+    ["व्याख्या लिहा : (1) समांतर रेषा  (2) लंब रेषा  (3) छेदिका","(1) न छेदणाऱ्या रेषा. (2) 90° कोनात छेदणाऱ्या रेषा. (3) दोन रेषांना वेगवेगळ्या बिंदूंत छेदणारी रेषा."]
+  ]
+},
+"6":{
+  sem:"s1", title:"संख्यांशी खेळ",
+  mcq:[
+    ["1, 2, 3, 5, 8, 13, 21, 34 या विरहंक-फिबोनासी क्रमातील पुढील संख्या कोणती?",["52","53","54","55"],"D) 55"],
+    ["n वी सम संख्या कोणत्या सूत्राने मिळते?",["n + 2","2n - 1","2n + 1","2n"],"D) 2n"],
+    ["1 ते 9 अंक असलेल्या 3×3 जादुई चौरसातील प्रत्येक पंक्ती व स्तंभाची बेरीज किती असते?",["9","15","20","45"],"B) 15"],
+    ["खालीलपैकी पॅलिंड्रोमिक (पुढे व मागे सारखी वाचली जाणारी) संख्या कोणती?",["12321","12345","54321","11234"],"A) 12321"],
+    ["दोन विषम संख्यांचा गुणाकार नेहमी कोणती संख्या येतो?",["सम","विषम","शून्य","यांपैकी नाही"],"B) विषम"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : दोन विषम संख्यांची बेरीज नेहमी ________ संख्या येते.","सम"],
+    ["रिकामी जागा भरा : सम आणि विषम संख्येचा गुणाकार नेहमी ________ येतो.","सम"],
+    ["रिकामी जागा भरा : n व्या विषम संख्येचे सामान्य पद ________ आहे.","2n - 1"],
+    ["चूक की बरोबर ते लिहा : 1 ते 9 अंकांच्या 3×3 जादुई चौरसात केंद्रस्थानी 5 असतो.","बरोबर."],
+    ["जोडी जुळवा : (1) सम + सम  (2) सम + विषम","(1) सम  (2) विषम"]
+  ],
+  pic:[
+    {svg:"magicSq", q:"चित्रातील 3×3 जादुई चौरसाची प्रत्येक ओळीची बेरीज 15 आहे, तर केंद्रस्थानी (?) कोणता अंक येईल?", ans:"5 (कारण 3 + 5 + 7 = 15 आणि 1 + 5 + 9 = 15)."}
+  ],
+  m2:[
+    ["1, 3, 5, 7... या क्रमातील 20 वी विषम संख्या शोधा.","2n - 1 = 2(20) - 1 = 39."],
+    ["दिलेल्या क्रमातील पुढील दोन संख्या लिहा : 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, ____, ____","144, 233."],
+    ["क्रिप्टॅरिथम सोडवा : Z + Z + Z = VZ, तर Z आणि V च्या किमती काढा.","5 + 5 + 5 = 15 => Z = 5, V = 1."],
+    ["दोन सम संख्या आणि तीन विषम संख्यांच्या बेरजेची सम-विषमता काय येईल?","सम + सम + विषम + विषम + विषम = विषम संख्या."]
+  ],
+  m3:[
+    ["987 आणि 1597 या विरहंक-फिबोनासी क्रमातील क्रमवार संख्या आहेत, तर त्यांच्या पुढील दोन संख्या शोधा.","987 + 1597 = 2584; पुढील संख्या = 1597 + 2584 = 4181."],
+    ["क्रिप्टॅरिथम सोडवा : AB + 71 = 180, तर A आणि B च्या किमती शोधा.","AB = 180 - 71 = 109 (किंवा दोन-अंकी उदाहरणात दिलेल्या क्रिप्टॅरिथमप्रमाणे A=1, B=9 / तपासा: 109 + 71 = 180)."],
+    ["3×3 जादुई चौरसातील प्रत्येक संख्या (8,1,6 / 3,5,7 / 4,9,2) 4 ने वाढवल्यास नवीन जादुई बेरीज किती होईल?","प्रत्येक ओळीत 3 संख्या आहेत; 15 + (3 × 4) = 27."]
+  ]
+},
+"7":{
+  sem:"s1", title:"तीन छेदक रेषांची कहाणी",
+  mcq:[
+    ["त्रिकोणाच्या तिन्ही कोनांच्या मापांची बेरीज किती असते?",["90°","180°","270°","360°"],"B) 180°"],
+    ["समद्विभुज त्रिकोणात समान बाजूंची संख्या किती असते?",["1","2","3","4"],"B) 2"],
+    ["एका काटकोन समद्विभुज त्रिकोणाचे तिन्ही कोन कोणते असतात?",["90°, 90°, 45°","90°, 30°, 30°","90°, 45°, 45°","80°, 55°, 45°"],"C) 90°, 45°, 45°"],
+    ["एका त्रिकोणाचे दोन कोन 50° व 60° आहेत, तर तिसरा कोन किती?",["70°","80°","90°","100°"],"A) 70°"],
+    ["4 cm आणि 5 cm लांबीच्या दोन बाजू असलेल्या त्रिकोणाची तिसरी बाजू कोणती असू शकते?",["10 cm","9 cm","7 cm","1 cm"],"C) 7 cm"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : काटकोन त्रिकोणातील सर्वात मोठी बाजू म्हणजे ________ होय.","कर्ण"],
+    ["रिकामी जागा भरा : समभुज त्रिकोणाच्या प्रत्येक कोनाचे माप ________ असते.","60°"],
+    ["रिकामी जागा भरा : ΔABC मध्ये ∠A = 60° आणि ∠B = 70°, तर ∠C = ________.","50°"],
+    ["त्रिकोणाच्या बाह्यकोनाचे माप कशाशी समान असते?","अंतरविरुद्ध कोनांच्या बेरजेशी समान असते."],
+    ["जोडी जुळवा : (1) समभुज त्रिकोण  (2) विषमभुज त्रिकोण","(1) 3 बाजू समान  (2) 3 बाजू असमान"]
+  ],
+  pic:[
+    {svg:"triExt", q:"चित्रातील त्रिकोणाचे दोन अंतरविरुद्ध कोन 50° व 70° आहेत, तर बाह्यकोन x चे माप काढा.", ans:"x = 50° + 70° = 120°."}
+  ],
+  m2:[
+    ["दिलेल्या मापांनुसार त्रिकोण काढणे शक्य आहे का? कारण द्या : 3 cm, 4 cm, 8 cm.","नाही, कारण 3 + 4 = 7 < 8 (दोन बाजूंची बेरीज तिसऱ्या बाजूपेक्षा मोठी हवी)."],
+    ["सर्व कोनांचे माप 70° असणारा त्रिकोण काढणे शक्य आहे का? कारण लिहा.","नाही, कारण 70° + 70° + 70° = 210° ≠ 180°."],
+    ["एका त्रिकोणाच्या बाह्यकोनाचे माप 100° आहे व अंतरविरुद्ध कोन समान आहेत, तर प्रत्येक अंतरविरुद्ध कोन किती?","100° ÷ 2 = 50° (आणि तिसरा कोन = 80°)."],
+    ["त्रिकोणाचे कोणतेही दोन गुणधर्म लिहा.","1) तिन्ही कोनांची बेरीज 180° असते. 2) दोन बाजूंची बेरीज तिसऱ्या बाजूपेक्षा मोठी असते."]
+  ],
+  m3:[
+    ["खालीलपैकी कोणत्या जोड्या त्रिकोणाचे कोन असू शकतात ते तपासा : (1) 35°, 150°  (2) 70°, 30°  (3) 90°, 85°","(1) शक्य नाही (185° > 180°), (2) शक्य आहे (तिसरा कोन 80°), (3) शक्य आहे (तिसरा कोन 5°)."],
+    ["दोन कोन दिले असता तिसरा कोन काढा : (1) 36°, 72°  (2) 90°, 30°  (3) 75°, 45°","(1) 72°  (2) 60°  (3) 60°."],
+    ["10 cm, 15 cm आणि 25 cm बाजू असलेला त्रिकोण अस्तित्वात आहे का? स्पष्ट करा.","नाही, कारण 10 + 15 = 25 (तिसऱ्या बाजूपेक्षा मोठे नाही)."]
+  ]
+},
+"8":{
+  sem:"s1", title:"अपूर्णांकावरील क्रिया",
+  mcq:[
+    ["आयताचे क्षेत्रफळ काढण्याचे सूत्र कोणते?",["लांबी + रुंदी","लांबी × रुंदी","2 × लांबी","लांबी ÷ रुंदी"],"B) लांबी × रुंदी"],
+    ["गुणकाला गुण्याने गुणल्यास काय मिळते?",["गुणलब्ध (गुणाकार)","भागाकार","बेरीज","फरक"],"A) गुणलब्ध (गुणाकार)"],
+    ["कोणत्याही संख्येला 1 ने गुणल्यास उत्तर काय येते?",["0","1","तीच संख्या","दुप्पट"],"C) तीच संख्या"],
+    ["गुणाकारात एखादी संख्या 0 असेल तर गुणाकार किती मिळतो?",["1","0","10","तीच संख्या"],"B) 0"],
+    ["6 × (2/3) याची किंमत किती?",["2","4","6","12"],"B) 4"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : अपूर्णांकामध्ये भागाकार क्रिया व्यस्त करून ________ क्रियेत रूपांतरित करतात.","गुणाकार"],
+    ["रिकामी जागा भरा : क्षेत्रफळ ________ एककामध्ये मोजतात.","चौरस"],
+    ["मिश्र अपूर्णांकात रूपांतर करा : 15/4 = ________.","3 3/4"],
+    ["भागाकार करा : 4 ÷ (2/3) = ________.","6"],
+    ["जोडी जुळवा : (1) 4 + 4 + 4 + 4  (2) 3 + 3 + 3 + 3 + 3","(1) 4 × 4  (2) 5 × 3"]
+  ],
+  pic:[
+    {svg:"fracBox", q:"चित्रातील 4 समान भागांपैकी 3 भाग रंगवले आहेत. हा छायांकित भाग अपूर्णांकात लिहा.", ans:"3/4."}
+  ],
+  m2:[
+    ["गुणाकार करून मिश्र अपूर्णांकात लिहा : (1) 5 × (3/4)  (2) 11 × (4/7)","(1) 15/4 = 3 3/4  (2) 44/7 = 6 2/7."],
+    ["भागाकार करा : (1) 15 ÷ (3/5)  (2) 12 ÷ (3/4)","(1) 25  (2) 16."],
+    ["संक्षिप्त रूप द्या : (3/4) ÷ (1/2)","(3/4) × (2/1) = 3/2 = 1 1/2."],
+    ["नेहाने 50 पानांच्या पुस्तकापैकी 3/5 भाग पाने वाचली, तर किती पाने वाचायची शिल्लक आहेत?","वाचलेली पाने = 50 × 3/5 = 30; शिल्लक पाने = 50 - 30 = 20 पाने."]
+  ],
+  m3:[
+    ["एका शाळेत 2/5 भाग विद्यार्थिनी आहेत. जर विद्यार्थिनींची संख्या 200 असेल, तर शाळेतील एकूण विद्यार्थी किती?","एकूण विद्यार्थी = 200 ÷ (2/5) = 200 × (5/2) = 500 विद्यार्थी."],
+    ["एका आयताकार जमिनीची लांबी 5 1/2 m आणि रुंदी 4 m आहे, तर तिचे क्षेत्रफळ काढा.","क्षेत्रफळ = (11/2) × 4 = 22 चौरस मीटर."],
+    ["रमेशचा मासिक पगार ₹30,000 असून तो 1/3 भाग घरखर्चासाठी व 1/5 भाग शिक्षणासाठी वापरतो, तर या दोन गोष्टींवर एकूण खर्च किती?","10,000 + 6,000 = ₹16,000."]
+  ]
+},
+"9":{
+  sem:"s2", title:"भौमितिक जुळे (एकरूपता)",
+  mcq:[
+    ["एकरूप आकृत्यांमध्ये (भौमितिक जुळे) काय समान असते?",["फक्त आकार","फक्त माप","आकार आणि माप दोन्ही","फक्त रंग"],"C) आकार आणि माप दोन्ही"],
+    ["एकरूपता दर्शविण्यासाठी वापरले जाणारे चिन्ह कोणते?",["=","≈","Δ","≅"],"D) ≅"],
+    ["खालीलपैकी त्रिकोणाच्या एकरूपतेचा वैध निकष कोणता नाही?",["SSS","SAS","RHS","AAA"],"D) AAA"],
+    ["ΔABC व ΔPQR मध्ये AB = PQ, BC = QR आणि ∠B = ∠Q आहे, तर कोणता निकष लागू होतो?",["SSS","SAS","ASA","RHS"],"B) SAS"],
+    ["जर ΔABC ≅ ΔPQR असेल, तर AC ची संगत बाजू कोणती?",["PQ","QR","PR","AB"],"C) PR"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : समान आकार आणि माप असलेल्या आकृत्यांना ________ आकृत्या म्हणतात.","एकरूप"],
+    ["रिकामी जागा भरा : समद्विभुज त्रिकोणात समान बाजूसमोरील कोन ________ असतात.","समान"],
+    ["संबंध पूर्ण करा : एकरूप चौरस : समान बाजू :: एकरूप वर्तुळे : ________.","समान त्रिज्या"],
+    ["जर ΔABC ≅ ΔDEF आणि AB = 5 cm, तर DE ची लांबी किती?","5 cm"],
+    ["चूक की बरोबर ते लिहा : दोन चौरसांच्या बाजू समान असतील तर ते एकरूप असतात.","बरोबर."]
+  ],
+  pic:[
+    {svg:"congTri", q:"जर चित्रातील ΔABC ≅ ΔPQR आणि ∠A = 60°, AB = 6 cm असेल, तर ∠P आणि PQ ची मापे लिहा.", ans:"∠P = 60° आणि PQ = 6 cm."}
+  ],
+  m2:[
+    ["एकरूपता (Congruency) म्हणजे काय? दैनंदिन जीवनातील दोन उदाहरणे द्या.","ज्या दोन आकृत्यांचा आकार व माप तंतोतंत समान असते त्यांना एकरूप आकृत्या म्हणतात. उदा. एकाच नाण्याची दोन नाणी, वहीची पाने."],
+    ["त्रिकोणाच्या एकरूपतेचे कोणतेही चार निकष लिहा.","SSS (बाबाबा), SAS (बाकोबा), ASA (कोबाको), RHS (कर्ण-भुजा)."],
+    ["दोन वर्तुळे केव्हा एकरूप असतात?","जेव्हा दोन्ही वर्तुळांच्या त्रिज्या समान असतात."],
+    ["दोन आयत केव्हा एकरूप असतात?","जेव्हा त्यांची लांबी आणि रुंदी अनुक्रमे समान असतात."]
+  ],
+  m3:[
+    ["ΔPQR ≅ ΔXYZ असल्यास त्यांच्या सर्व संगत बाजू आणि संगत कोन लिहा.","बाजू: PQ = XY, QR = YZ, PR = XZ; कोन: ∠P = ∠X, ∠Q = ∠Y, ∠R = ∠Z."],
+    ["ΔABC आणि ΔDEF मध्ये AB = DE = 4 cm, BC = EF = 5 cm, AC = DF = 6 cm आहे. ते एकरूप आहेत का? कोणत्या निकषाने?","होय, ΔABC ≅ ΔDEF, SSS (बाजू-बाजू-बाजू) एकरूपता निकषानुसार."],
+    ["दोन काटकोन त्रिकोण एकरूप असण्यासाठी RHS निकष स्पष्ट करा.","दोन काटकोन त्रिकोणांचे कर्ण आणि कोणतीही एक बाजू समान असेल, तर ते RHS निकषाने एकरूप असतात."]
+  ]
+},
+"10":{
+  sem:"s2", title:"पूर्णांकावरील क्रिया",
+  mcq:[
+    ["(-5) + (-7) याची किंमत किती?",["12","-12","2","-2"],"B) -12"],
+    ["(-8) + 15 याची किंमत किती?",["-7","7","23","-23"],"B) 7"],
+    ["(-4) × (-6) चा गुणाकार किती येतो?",["-24","24","-10","10"],"B) 24"],
+    ["(-36) ÷ 9 चा भागाकार किती?",["4","-4","27","-27"],"B) -4"],
+    ["12 - (-5) याची किंमत किती?",["7","17","-17","-7"],"B) 17"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : दोन ऋण पूर्णांकांचा गुणाकार नेहमी ________ पूर्णांक येतो.","धन"],
+    ["रिकामी जागा भरा : एका धन व एका ऋण पूर्णांकाचा गुणाकार नेहमी ________ येतो.","ऋण"],
+    ["रिकामी जागा भरा : (-7) × 5 = ________.","-35"],
+    ["रिकामी जागा भरा : (-48) ÷ (-6) = ________.","8"],
+    ["बेरीज व्यस्त संख्या लिहा : (1) +9  (2) -14","(1) -9  (2) +14"]
+  ],
+  pic:[
+    {svg:"intLine", q:"संख्यारेषेवरील लाल बिंदू (-2) आणि निळा बिंदू (+1) यांतील अंतर किती एकक आहे?", ans:"1 - (-2) = 3 एकक."}
+  ],
+  m2:[
+    ["बेरीज व वजाबाकी करा : (1) (-12) + 8  (2) (-10) - (-4)","(1) -4  (2) -6."],
+    ["गुणाकार करा : (1) (-3) × (-5) × 2  (2) (-9) × 0 × (-6)","(1) 30  (2) 0."],
+    ["भागाकार करा : (1) (-60) ÷ 12  (2) 45 ÷ (-9)","(1) -5  (2) -5."],
+    ["थंड प्रदेशातील तापमान -3°C होते. रात्री ते आणखी 4°C ने कमी झाले, तर नवीन तापमान किती?","-3 + (-4) = -7°C."]
+  ],
+  m3:[
+    ["एक पाणबुडी समुद्रसपाटीपासून 25 m खाली (-25 m) आहे. ती आणखी 15 m खाली गेली व नंतर 10 m वर आली, तर तिची सध्याची स्थिती काय?","-25 - 15 + 10 = -30 m (समुद्रसपाटीपासून 30 m खाली)."],
+    ["ब्रह्मगुप्तांच्या नियमानुसार किंमत काढा : (1) (-8) × (-3)  (2) 7 × (-4)  (3) (-54) ÷ (-9)","(1) 24  (2) -28  (3) 6."],
+    ["एका स्पर्धेत बरोबर उत्तरास +4 गुण व चुकीच्या उत्तरास -2 गुण मिळतात. राजूची 6 उत्तरे बरोबर व 3 चुकीची आली, तर एकूण गुण किती?","(6 × 4) + (3 × -2) = 24 - 6 = 18 गुण."]
+  ]
+},
+"11":{
+  sem:"s2", title:"सामायिक आधार शोधणे (मसावि व लसावि)",
+  mcq:[
+    ["एकमेव सम मूळ संख्या कोणती?",["1","2","4","6"],"B) 2"],
+    ["12 आणि 18 चा म.सा.वि. (HCF) किती?",["2","3","6","36"],"C) 6"],
+    ["8 आणि 12 चा ल.सा.वि. (LCM) किती?",["4","16","24","48"],"C) 24"],
+    ["15 आणि 25 चा म.सा.वि. (HCF) किती?",["3","5","15","75"],"B) 5"],
+    ["24 चे मूळ अवयव कोणते?",["2 × 2 × 6","2 × 2 × 2 × 3","4 × 6","3 × 8"],"B) 2 × 2 × 2 × 3"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : ज्या संख्येला केवळ 1 आणि तीच संख्या हे दोनच विभाजक असतात तिला ________ संख्या म्हणतात.","मूळ"],
+    ["रिकामी जागा भरा : 1 ही संख्या मूळही नाही आणि ________ नाही.","संयुक्तही"],
+    ["रिकामी जागा भरा : दोन सहमूळ संख्यांचा म.सा.वि. नेहमी ________ असतो.","1"],
+    ["12 चे सर्व विभाजक लिहा.","1, 2, 3, 4, 6, 12"],
+    ["6 चे पहिले चार गुणक (पटीतील संख्या) लिहा.","6, 12, 18, 24"]
+  ],
+  pic:[
+    {svg:"gridExpr", q:"दोन संख्या 12 आणि 18 आहेत. त्यांचा म.सा.वि. (HCF) व ल.सा.वि. (LCM) काढा.", ans:"HCF = 6, LCM = 36."}
+  ],
+  m2:[
+    ["मूळ अवयव पाडा : (1) 36  (2) 45","(1) 2 × 2 × 3 × 3  (2) 3 × 3 × 5."],
+    ["16 आणि 24 चा म.सा.वि. (HCF) काढा.","16 = 2×2×2×2, 24 = 2×2×2×3 => HCF = 8."],
+    ["10 आणि 15 चा ल.सा.वि. (LCM) काढा.","10 = 2×5, 15 = 3×5 => LCM = 30."],
+    ["1 ते 20 मधील सर्व मूळ संख्या लिहा.","2, 3, 5, 7, 11, 13, 17, 19."]
+  ],
+  m3:[
+    ["दोन घंटा अनुक्रमे 6 मिनिटे व 8 मिनिटांनी वाजतात. सकाळी 9:00 वाजता त्या एकत्र वाजल्या, तर पुन्हा एकत्र किती वाजता वाजतील?","6 व 8 चा LCM = 24 मिनिटे; म्हणून त्या सकाळी 9:24 वाजता एकत्र वाजतील."],
+    ["24, 36 आणि 48 चा म.सा.वि. (HCF) काढा.","24 = 2³×3, 36 = 2²×3², 48 = 2⁴×3 => HCF = 12."],
+    ["12 आणि 20 साठी 'दोन संख्यांचा गुणाकार = HCF × LCM' या नियमाचा पडताळा घ्या.","HCF = 4, LCM = 60; 12 × 20 = 240 आणि 4 × 60 = 240."]
+  ]
+},
+"12":{
+  sem:"s2", title:"बिंदूच्या पलीकडे आणखी एक नजर",
+  mcq:[
+    ["2.5 × 10 याची किंमत किती?",["0.25","25","250","2.5"],"B) 25"],
+    ["0.4 × 0.2 चा गुणाकार किती?",["0.8","0.08","8","0.008"],"B) 0.08"],
+    ["4.8 ÷ 2 चा भागाकार किती?",["2.4","24","0.24","4.2"],"A) 2.4"],
+    ["12.6 ÷ 10 याची किंमत किती?",["126","1.26","0.126","12.6"],"B) 1.26"],
+    ["3.45 × 100 याची किंमत किती?",["34.5","345","3450","0.345"],"B) 345"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : 1.5 × 4 = ________.","6"],
+    ["रिकामी जागा भरा : 7.5 ÷ 5 = ________.","1.5"],
+    ["रिकामी जागा भरा : दशांश संख्येला 10 ने गुणल्यास दशांश बिंदू ________ बाजूला एक घर सरकतो.","उजव्या"],
+    ["रिकामी जागा भरा : दशांश संख्येला 10 ने भागल्यास दशांश बिंदू ________ बाजूला एक घर सरकतो.","डाव्या"],
+    ["गुणाकार करा : 0.7 × 0.5 = ________.","0.35"]
+  ],
+  pic:[
+    {svg:"decLine", q:"एका पेनाची किंमत ₹12.50 आहे, तर अशा 4 पेनांची एकूण किंमत काढा.", ans:"12.50 × 4 = ₹50."}
+  ],
+  m2:[
+    ["गुणाकार करा : (1) 2.4 × 3  (2) 1.2 × 0.4","(1) 7.2  (2) 0.48."],
+    ["भागाकार करा : (1) 9.6 ÷ 3  (2) 35.5 ÷ 5","(1) 3.2  (2) 7.1."],
+    ["एका चौरसाची बाजू 3.5 cm आहे, तर त्याची परिमिती काढा.","4 × 3.5 = 14 cm."],
+    ["एका कारला 1 लिटर पेट्रोलमध्ये 16.5 km जाता येते, तर 4 लिटर पेट्रोलमध्ये किती अंतर जाईल?","16.5 × 4 = 66 km."]
+  ],
+  m3:[
+    ["एका आयताची लांबी 6.5 cm व रुंदी 4.2 cm आहे, तर आयताचे क्षेत्रफळ काढा.","6.5 × 4.2 = 27.3 चौरस सेमी."],
+    ["18.6 मीटर लांबीची दोरी 6 समान तुकड्यांत कापली, तर प्रत्येक तुकड्याची लांबी किती?","18.6 ÷ 6 = 3.1 मीटर."],
+    ["गुणाकार व भागाकार करा : (1) 0.25 × 100  (2) 42.8 ÷ 100  (3) 3.6 ÷ 0.6","(1) 25  (2) 0.428  (3) 6."]
+  ]
+},
+"13":{
+  sem:"s2", title:"बिंदूंची जोडणी (सांख्यिकी व आलेख)",
+  mcq:[
+    ["4, 6, 8, 10, 12 या संख्यांची सरासरी (मध्य) किती?",["6","8","10","40"],"B) 8"],
+    ["3, 7, 9, 12, 15 या माहितीचा मध्यांक (Median) कोणता?",["7","9","12","15"],"B) 9"],
+    ["2, 5, 5, 7, 5, 9 या माहितीचा बहुलक (Mode) कोणता?",["2","5","7","9"],"B) 5"],
+    ["सरासरी काढण्याचे योग्य सूत्र कोणते?",["सर्व प्राप्तांकांची बेरीज ÷ एकूण संख्या","मोठी संख्या - लहान संख्या","मधली संख्या","गुणाकार"],"A) सर्व प्राप्तांकांची बेरीज ÷ एकूण संख्या"],
+    ["दोन गटांतील माहितीची तुलना करण्यासाठी कोणता आलेख वापरतात?",["दुहेरी स्तंभालेख","फक्त बिंदू","रेषाखंड","त्रिकोण"],"A) दुहेरी स्तंभालेख"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : चढत्या क्रमाने मांडलेल्या माहितीतील बरोबर मधल्या संख्येला ________ म्हणतात.","मध्यांक (Median)"],
+    ["रिकामी जागा भरा : माहितीत सर्वात जास्त वेळा येणाऱ्या संख्येला ________ म्हणतात.","बहुलक (Mode)"],
+    ["10, 20, 30 ची सरासरी किती?","20"],
+    ["माहितीतील सर्वात मोठी संख्या व सर्वात लहान संख्या यांतील फरकाला ________ म्हणतात.","विस्तार (Range)"],
+    ["5, 8, 12, 3, 9 मधील विस्तार (Range) किती?","12 - 3 = 9"]
+  ],
+  pic:[
+    {svg:"barChart", q:"चित्रातील स्तंभालेखावरून A=4, B=8, C=6 या तीन गटांची सरासरी काढा.", ans:"(4 + 8 + 6) ÷ 3 = 18 ÷ 3 = 6."}
+  ],
+  m2:[
+    ["एका विद्यार्थ्यास 5 विषयांत 14, 16, 18, 12, 20 गुण मिळाले, तर सरासरी गुण काढा.","(14+16+18+12+20) ÷ 5 = 80 ÷ 5 = 16."],
+    ["दिलेल्या माहितीचा मध्यांक काढा : 12, 5, 19, 8, 15","चढता क्रम: 5, 8, 12, 15, 19 => मध्यांक = 12."],
+    ["खालील संख्यांचा बहुलक व विस्तार काढा : 4, 7, 4, 9, 2, 4, 6","बहुलक = 4; विस्तार = 9 - 2 = 7."],
+    ["पहिल्या पाच नैसर्गिक संख्यांची (1, 2, 3, 4, 5) सरासरी काढा.","15 ÷ 5 = 3."]
+  ],
+  m3:[
+    ["एका आठवड्यातील 5 दिवसांचे तापमान अनुक्रमे 30°C, 32°C, 34°C, 31°C, 33°C होते. सरासरी तापमान व मध्यांक काढा.","सरासरी = 160 ÷ 5 = 32°C; चढता क्रम: 30, 31, 32, 33, 34 => मध्यांक = 32°C."],
+    ["एका फलंदाजाच्या 6 डावांतील धावा: 20, 35, 25, 40, 30, 30. या माहितीची सरासरी व बहुलक काढा.","सरासरी = 180 ÷ 6 = 30; बहुलक = 30."],
+    ["स्तंभालेखाचे कोणतेही तीन उपयोग किंवा वैशिष्ट्ये लिहा.","1) माहितीची सहज तुलना करता येते. 2) प्रमाण (Scale) वापरून मोठ्या संख्या दाखवता येतात. 3) कमाल व किमान मूल्य लगेच समजते."]
+  ]
+},
+"14":{
+  sem:"s2", title:"रचना आणि फरशी जोडणी",
+  mcq:[
+    ["रेषाखंडाचा लंबदुभाजक रेषाखंडाशी किती अंशाचा कोन करतो?",["45°","60°","90°","180°"],"C) 90°"],
+    ["60° कोनाचा कोनदुभाजक काढल्यास तयार होणारे दोन समान कोन किती मापाचे असतात?",["20°","30°","45°","60°"],"B) 30°"],
+    ["केवळ पट्टी व कंपास वापरून कोणती रचना करता येते?",["लंबदुभाजक व कोनदुभाजक","तापमान मोजणे","वजन करणे","वेळ मोजणे"],"A) लंबदुभाजक व कोनदुभाजक"],
+    ["खालीलपैकी कोणत्या नियमित आकाराने कोणत्याही फटीशिवाय फरशी जोडणी (Tiling) करता येते?",["चौरस व समभुज त्रिकोण","फक्त वर्तुळ","पंचकोन","अष्टकोन"],"A) चौरस व समभुज त्रिकोण"],
+    ["8 cm लांबीच्या रेषाखंडाचा लंबदुभाजक काढल्यास प्रत्येक भागाची लांबी किती होईल?",["2 cm","4 cm","6 cm","8 cm"],"B) 4 cm"]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : कोनाचे दोन समान भाग करणाऱ्या किरणाला ________ म्हणतात.","कोनदुभाजक"],
+    ["रिकामी जागा भरा : 90° कोनाचे दोन समान भाग केल्यास प्रत्येक कोन ________ चा होतो.","45°"],
+    ["चूक की बरोबर ते लिहा : वर्तुळांच्या सहाय्याने फटीशिवाय फरशी जोडणी करता येते.","चूक (वर्तुळांमध्ये फटी राहतात)."],
+    ["चूक की बरोबर ते लिहा : नियमित षटकोनाने मधमाशीच्या पोळ्यासारखी फरशी जोडणी होते.","बरोबर."],
+    ["भौमितिक रचना करण्यासाठी वापरली जाणारी दोन साधने लिहा.","पट्टी आणि कंपास."]
+  ],
+  pic:[
+    {svg:"bisector", q:"चित्रात रेषाखंड AB = 10 cm असून लाल रेषा त्याचा लंबदुभाजक आहे, तर प्रत्येक अर्ध्या भागाची लांबी व कोन किती?", ans:"प्रत्येक भाग = 5 cm आणि कोन = 90°."}
+  ],
+  m2:[
+    ["रेषाखंडाचा लंबदुभाजक म्हणजे काय?","रेषाखंडाचे दोन समान भाग करणारी आणि त्याला काटकोनात (90°) छेदणारी रेषा म्हणजे लंबदुभाजक."],
+    ["फरशी जोडणी (Tiling / Tessellation) म्हणजे काय? दोन उदाहरणे द्या.","कोणतीही फट न ठेवता किंवा एकमेकांवर न चढता 2D आकारांनी सपाट पृष्ठभाग झाकणे. उदा. चौरस, नियमित षटकोन."],
+    ["6 cm लांबीचा रेषाखंड PQ काढून त्याचा लंबदुभाजक रचण्याच्या पायऱ्या थोडक्यात लिहा.","1) 6 cm चा PQ काढा. 2) कंपासमध्ये निम्म्यापेक्षा जास्त अंतर घेऊन P व Q वरून वर-खाली कंस काढा. 3) छेदनबिंदू जोडून लंबदुभाजक मिळवा."],
+    ["120° कोनाचा कोनदुभाजक काढल्यास किती मापाचे कोन तयार होतील?","60° आणि 60°."]
+  ],
+  m3:[
+    ["फटीशिवाय फरशी जोडणी करता येणारे तीन नियमित बहुभुज कोणते? त्यांचे अंतरकोन किती असतात?","1) समभुज त्रिकोण (60°), 2) चौरस (90°), 3) नियमित षटकोन (120°). (कारण 360° ला या तिन्हींनी नि:शेष भाग जातो)."],
+    ["कंपास व पट्टीच्या सहाय्याने 60° चा कोन काढून त्याचा कोनदुभाजक (30°) कसा काढतात ते टप्प्याटप्प्याने लिहा.","1) किरण काढून सोयीच्या त्रिज्येचा कंस काढा. 2) त्याच त्रिज्येने पहिल्या कंसाला छेदणारा कंस काढल्यास 60° मिळतो. 3) 0° व 60° बिंदूंवरून कंस काढून छेदनबिंदू जोडल्यास 30° कोनदुभाजक मिळतो."],
+    ["लंबदुभाजक व कोनदुभाजक यांतील फरक स्पष्ट करा.","लंबदुभाजक रेषाखंडाचे दोन समान भाग करून 90° कोन करतो; कोनदुभाजक कोनाचे दोन समान मापांचे भाग करतो."]
+  ]
+},
+"15":{
+  sem:"s2", title:"अज्ञाताचा शोध (रेषीय समीकरणे)",
+  mcq:[
+    ["x + 7 = 15 या समीकरणाची उकल (x ची किंमत) कोणती?",["6","7","8","22"],"C) 8"],
+    ["3x = 21 असल्यास x ची किंमत किती?",["6","7","18","24"],"B) 7"],
+    ["2x + 5 = 17 या समीकरणाची उकल कोणती?",["5","6","11","12"],"B) 6"],
+    ["4x - 3 = 13 असल्यास x = किती?",["2","3","4","5"],"C) 4"],
+    ["समीकरणाच्या दोन्ही बाजूंमधील समानता दर्शविणारे चिन्ह कोणते?",["+","-","=","×"],"C) ="]
+  ],
+  obj:[
+    ["रिकामी जागा भरा : x - 9 = 4 असल्यास x = ________.","13"],
+    ["रिकामी जागा भरा : y/4 = 5 असल्यास y = ________.","20"],
+    ["समीकरण तयार करा : एका संख्येत 8 मिळवल्यास 20 येतात.","x + 8 = 20"],
+    ["समीकरण तयार करा : एका संख्येची तिप्पट 27 आहे.","3x = 27"],
+    ["तपासा : x = 5 ही 2x + 3 = 13 ची उकल आहे का? (होय / नाही)","होय (2×5 + 3 = 13)."]
+  ],
+  pic:[
+    {svg:"balance", q:"चित्रातील समतोल तराजूवरून समीकरण तयार करा आणि अज्ञात x ची किंमत काढा.", ans:"x + 5 = 12 => x = 12 - 5 = 7."}
+  ],
+  m2:[
+    ["समीकरण सोडवा : (1) 5x - 7 = 18  (2) 3p + 4 = 19","(1) 5x = 25 => x = 5  (2) 3p = 15 => p = 5."],
+    ["एका संख्येच्या दुपटीत 6 मिळवल्यास 20 येतात, तर ती संख्या कोणती?","2x + 6 = 20 => 2x = 14 => x = 7."],
+    ["समीकरण सोडवा : (x/3) + 2 = 6","x/3 = 4 => x = 12."],
+    ["एका संख्येच्या तिपटीतून 5 वजा केल्यास 16 उरतात, तर ती संख्या काढा.","3x - 5 = 16 => 3x = 21 => x = 7."]
+  ],
+  m3:[
+    ["दोन क्रमवार नैसर्गिक संख्यांची बेरीज 25 आहे, तर त्या दोन्ही संख्या शोधा.","x + (x + 1) = 25 => 2x = 24 => x = 12; संख्या = 12 आणि 13."],
+    ["एका आयताची लांबी रुंदीपेक्षा 4 cm ने जास्त आहे. जर आयताची परिमिती 28 cm असेल, तर रुंदी व लांबी काढा.","2(b + b + 4) = 28 => 2b + 4 = 14 => 2b = 10 => रुंदी = 5 cm, लांबी = 9 cm."],
+    ["समीकरण सोडवा व पडताळा घ्या : 4(m - 2) = 20","m - 2 = 5 => m = 7. पडताळा: 4(7 - 2) = 4 × 5 = 20."]
+  ]
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSg7Math26);else initSg7Math26();
+};
+
+var lessonWrap=root.querySelector("#sg7m26Lessons"),school=root.querySelector("#sg7m26School"),test=root.querySelector("#sg7m26Test"),timeEl=root.querySelector("#sg7m26Time"),statusEl=root.querySelector("#sg7m26Status"),previewArea=root.querySelector("#sg7m26PreviewArea"),paper=root.querySelector("#sg7m26Paper"),btnGen=root.querySelector("#sg7m26Generate"),btnKey=root.querySelector("#sg7m26Key"),btnPrev=root.querySelector("#sg7m26Preview"),btnPrint=root.querySelector("#sg7m26Print"),btnAll=root.querySelector("#sg7m26SelectAll");
+var current=null,paperMode="qcas",activeCat="all",selectedMarks=20;
+
+Object.keys(DB).forEach(function(k){
+  var it=DB[k];
+  var lab=document.createElement("label");
+  lab.className="sg7m26-lesson";
+  lab.setAttribute("data-sem",it.sem);
+  var bdg=it.sem==="s1"?'<span class="sg7m26-badge sg7m26-bS1">सत्र 1</span>':'<span class="sg7m26-badge sg7m26-bS2">सत्र 2</span>';
+  lab.innerHTML='<input type="checkbox" class="sg7m26-chk" value="'+k+'"> <span>'+bdg+'पाठ '+k+'. '+it.title+'</span>';
+  lessonWrap.appendChild(lab);
+});
+
+var markBtns=root.querySelectorAll(".sg7m26-markBtn");
+for(var m=0;m<markBtns.length;m++){
+  markBtns[m].addEventListener("click",function(){
+    selectedMarks=parseInt(this.getAttribute("data-marks"),10)||20;
+    for(var j=0;j<markBtns.length;j++){markBtns[j].classList.remove("sg7m26-active");}
+    this.classList.add("sg7m26-active");
+    if(selectedMarks===15){timeEl.value="30";}
+    else if(selectedMarks===20){timeEl.value="45";}
+    else{timeEl.value="60";}
+  });
+}
+
+var catBtns=root.querySelectorAll(".sg7m26-catBtn");
+for(var c=0;c<catBtns.length;c++){
+  catBtns[c].addEventListener("click",function(){
+    activeCat=this.getAttribute("data-cat");
+    for(var j=0;j<catBtns.length;j++){catBtns[j].classList.remove("sg7m26-catOn");}
+    this.classList.add("sg7m26-catOn");
+    var items=lessonWrap.querySelectorAll(".sg7m26-lesson");
+    for(var k=0;k<items.length;k++){
+      items[k].style.display=(activeCat==="all"||items[k].getAttribute("data-sem")===activeCat)?"flex":"none";
+    }
+  });
+}
+
+function syncModeTabs(mode){
+  paperMode=mode;
+  var btns=root.querySelectorAll(".sg7m26-tabBtn,.sg7m26-miniTab");
+  for(var i=0;i<btns.length;i++){
+    if(btns[i].getAttribute("data-mode")===mode){btns[i].classList.add("sg7m26-active");}
+    else{btns[i].classList.remove("sg7m26-active");}
+  }
+  if(current){render();}
+}
+var modeBtns=root.querySelectorAll(".sg7m26-tabBtn,.sg7m26-miniTab");
+for(var mb=0;mb<modeBtns.length;mb++){
+  modeBtns[mb].addEventListener("click",function(){syncModeTabs(this.getAttribute("data-mode"));});
+}
+
+function esc(v){var d=document.createElement("div");d.textContent=v==null?"":String(v);return d.innerHTML;}
+function shuf(a){var x=a.slice(),i,j,t;for(i=x.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=x[i];x[i]=x[j];x[j]=t;}return x;}
+function checked(){return Array.prototype.slice.call(root.querySelectorAll(".sg7m26-chk:checked")).map(function(x){return x.value;});}
+function msg(t,good){statusEl.className="sg7m26-status "+(good?"sg7m26-ok":"sg7m26-warn");statusEl.textContent=t;}
+function pool(ids,type){var a=[];ids.forEach(function(id){a=a.concat(DB[id][type]||[]);});return shuf(a);}
+
+function generate(){
+  var ids=checked();
+  if(!ids.length){msg("कृपया किमान एक प्रकरण निवडा.",false);alert("कृपया किमान एक प्रकरण निवडा.");return;}
+  var targetMarks=selectedMarks;
+  var p={
+    mcq:pool(ids,"mcq"),
+    obj:pool(ids,"obj"),
+    pic:pool(ids,"pic"),
+    m2:pool(ids,"m2"),
+    m3:pool(ids,"m3")
+  };
+
+  /* Exact 15 / 20 / 30 Marks Blueprint (works even if only 1 chapter is selected) */
+  var blueprint={
+    15:{mcq:3,obj:3,pic:1,m2:2,m3:1},
+    20:{mcq:4,obj:3,pic:1,m2:4,m3:1},
+    30:{mcq:5,obj:5,pic:1,m2:4,m3:3}
+  };
+  var bp=blueprint[targetMarks]||blueprint[20];
+
+  var wMcq=Math.min(bp.mcq,p.mcq.length);
+  var wObj=Math.min(bp.obj,p.obj.length);
+  var wPic=Math.min(bp.pic,p.pic.length);
+  var wM2=Math.min(bp.m2,p.m2.length);
+  var wM3=Math.min(bp.m3,p.m3.length);
+
+  var used=wMcq+wObj+(wPic*2)+(wM2*2)+(wM3*3);
+  var rem=targetMarks-used;
+
+  while(rem>=3 && p.m3.length>wM3){wM3++;rem-=3;}
+  while(rem>=2 && p.m2.length>wM2){wM2++;rem-=2;}
+  while(rem>=2 && p.pic.length>wPic){wPic++;rem-=2;}
+  while(rem>=1 && p.mcq.length>wMcq){wMcq++;rem-=1;}
+  while(rem>=1 && p.obj.length>wObj){wObj++;rem-=1;}
+
+  var sel={
+    mcq:p.mcq.slice(0,wMcq),
+    obj:p.obj.slice(0,wObj),
+    pic:p.pic.slice(0,wPic),
+    m2:p.m2.slice(0,wM2),
+    m3:p.m3.slice(0,wM3)
+  };
+  var totalMarks=sel.mcq.length+sel.obj.length+(sel.pic.length*2)+(sel.m2.length*2)+(sel.m3.length*3);
+  var baseTest=test.value.trim()||"अध्ययन आधारित मूल्यमापन (LBA / FA)";
+  var lessonNums=ids.join(", ");
+  var lessonNames=ids.map(function(id){return id+". "+DB[id].title;}).join(" | ");
+  current={
+    school:school.value.trim()||"सरकारी मराठी उच्च प्राथमिक शाळा",
+    test:baseTest+" (प्रकरण क्र.: "+lessonNums+")",
+    lessonSummary:lessonNames,
+    marks:totalMarks,
+    time:timeEl.value,
+    sel:sel
+  };
+  render();
+  previewArea.style.display="block";
+  btnKey.disabled=false;btnPrev.disabled=false;btnPrint.disabled=false;
+  btnKey.textContent="🔑 उत्तरतालिका दाखवा / लपवा";
+  msg(totalMarks+" गुणांची इयत्ता 7 वी गणित प्रश्नपत्रिका (प्रकरण क्र.: "+lessonNums+") यशस्वीरीत्या तयार झाली.",true);
+  setTimeout(function(){try{previewArea.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){previewArea.scrollIntoView();}},60);
+}
+
+function render(){
+  var d=current,s=d.sel,isAns=(paperMode==="qcas"),h="",key="",qn=1;
+  paper.className="sg7m26-sheet"+(isAns?"":" sg7m26-qpOnly");
+  h+='<div class="sg7m26-header">';
+  h+='<div class="sg7m26-school">'+esc(d.school)+'</div>';
+  h+='<div class="sg7m26-test">'+esc(d.test)+'</div>';
+  h+='<div class="sg7m26-lessonInfo">घटक : '+esc(d.lessonSummary)+'</div>';
+  h+='<div class="sg7m26-modeBadge">'+(isAns?"प्रश्न-कम-उत्तरपत्रिका (Question Cum Answer Sheet)":"प्रश्नपत्रिका (Question Paper)")+'</div>';
+  h+='<div class="sg7m26-meta"><span>इयत्ता: 7 वी</span><span>विषय: गणित (मराठी माध्यम)</span><span>एकूण गुण: '+d.marks+'</span><span>वेळ: '+d.time+' मिनिटे</span></div>';
+  if(isAns){
+    h+='<div class="sg7m26-studentRow"><span>विद्यार्थ्याचे नाव: ____________________________________</span><span>हजेरी क्र.: ______</span><span>दिनांक: ___/___/20__</span></div>';
+  }
+  h+='</div>';
+
+  key='<div id="sg7m26KeySheet" class="sg7m26-keySheet"><div class="sg7m26-keyTitle">उत्तरतालिका (Answer Key)</div>';
+
+  if(s.mcq.length){
+    h+='<div class="sg7m26-sec"><div class="sg7m26-qhead"><span>प्र. '+qn+'. योग्य पर्याय निवडून लिहा.</span><span class="sg7m26-qmarks">['+s.mcq.length+' × 1 = '+s.mcq.length+' गुण]</span></div>';
+    key+='<div class="sg7m26-qhead"><span>प्र. '+qn+'. बहुपर्यायी उत्तरे:</span></div>';
+    s.mcq.forEach(function(x,i){
+      h+='<div class="sg7m26-qblock"><div class="sg7m26-q">'+(i+1)+') '+esc(x[0])+'</div><div class="sg7m26-options">';
+      x[1].forEach(function(o,j){h+='<div>'+String.fromCharCode(65+j)+') '+esc(o)+'</div>';});
+      h+='</div>';
+      if(isAns){h+='<div class="sg7m26-ansLine"><span>उत्तर:</span><span class="sg7m26-line"></span></div>';}
+      h+='</div>';
+      key+='<div class="sg7m26-keyAns">'+(i+1)+') '+esc(x[2])+'</div>';
+    });
+    h+='</div>';qn++;
+  }
+
+  if(s.obj.length){
+    h+='<div class="sg7m26-sec"><div class="sg7m26-qhead"><span>प्र. '+qn+'. सूचनेप्रमाणे उत्तरे लिहा (रिकाम्या जागा / चूक की बरोबर / जोड्या).</span><span class="sg7m26-qmarks">['+s.obj.length+' × 1 = '+s.obj.length+' गुण]</span></div>';
+    key+='<div class="sg7m26-qhead"><span>प्र. '+qn+'. वस्तुनिष्ठ उत्तरे:</span></div>';
+    s.obj.forEach(function(x,i){
+      h+='<div class="sg7m26-qblock"><div class="sg7m26-q">'+(i+1)+') '+esc(x[0])+'</div>';
+      if(isAns){h+='<div class="sg7m26-ansLine"><span>उत्तर:</span><span class="sg7m26-line"></span></div>';}
+      h+='</div>';
+      key+='<div class="sg7m26-keyAns">'+(i+1)+') '+esc(x[1])+'</div>';
+    });
+    h+='</div>';qn++;
+  }
+
+  if(s.pic.length){
+    h+='<div class="sg7m26-sec"><div class="sg7m26-qhead"><span>प्र. '+qn+'. आकृतीचे निरीक्षण करा व उत्तर काढा.</span><span class="sg7m26-qmarks">['+s.pic.length+' × 2 = '+(s.pic.length*2)+' गुण]</span></div>';
+    key+='<div class="sg7m26-qhead"><span>प्र. '+qn+'. आकृती आधारित उत्तरे:</span></div>';
+    s.pic.forEach(function(x,i){
+      var svgMarkup=SVGS[x.svg]||SVGS.parallel;
+      h+='<div class="sg7m26-qblock"><div class="sg7m26-picBox"><div class="sg7m26-picSvg">'+svgMarkup+'</div><div class="sg7m26-q" style="margin:0">'+(i+1)+') '+esc(x.q)+'</div></div>';
+      if(isAns){h+='<div class="sg7m26-box"></div>';}
+      h+='</div>';
+      key+='<div class="sg7m26-keyAns">'+(i+1)+') '+esc(x.ans)+'</div>';
+    });
+    h+='</div>';qn++;
+  }
+
+  if(s.m2.length){
+    h+='<div class="sg7m26-sec"><div class="sg7m26-qhead"><span>प्र. '+qn+'. खालील उदाहरणे सोडवा.</span><span class="sg7m26-qmarks">['+s.m2.length+' × 2 = '+(s.m2.length*2)+' गुण]</span></div>';
+    key+='<div class="sg7m26-qhead"><span>प्र. '+qn+'. दोन गुणांची उत्तरे:</span></div>';
+    s.m2.forEach(function(x,i){
+      h+='<div class="sg7m26-qblock"><div class="sg7m26-q">'+(i+1)+') '+esc(x[0])+'</div>';
+      if(isAns){h+='<div class="sg7m26-box"></div>';}
+      h+='</div>';
+      key+='<div class="sg7m26-keyAns">'+(i+1)+') '+esc(x[1])+'</div>';
+    });
+    h+='</div>';qn++;
+  }
+
+  if(s.m3.length){
+    h+='<div class="sg7m26-sec"><div class="sg7m26-qhead"><span>प्र. '+qn+'. खालील शाब्दिक व सविस्तर उदाहरणे सोडवा.</span><span class="sg7m26-qmarks">['+s.m3.length+' × 3 = '+(s.m3.length*3)+' गुण]</span></div>';
+    key+='<div class="sg7m26-qhead"><span>प्र. '+qn+'. तीन गुणांची उत्तरे:</span></div>';
+    s.m3.forEach(function(x,i){
+      h+='<div class="sg7m26-qblock"><div class="sg7m26-q">'+(i+1)+') '+esc(x[0])+'</div>';
+      if(isAns){h+='<div class="sg7m26-box sg7m26-medbox"></div>';}
+      h+='</div>';
+      key+='<div class="sg7m26-keyAns">'+(i+1)+') '+esc(x[1])+'</div>';
+    });
+    h+='</div>';
+  }
+
+  h+='<div class="sg7m26-watermark">SmartGuruji</div>';
+  key+='</div>';
+  paper.innerHTML=h+key;
+}
+
+btnGen.addEventListener("click",function(e){e.preventDefault();generate();});
+btnAll.addEventListener("click",function(){
+  var vis=Array.prototype.slice.call(lessonWrap.querySelectorAll(".sg7m26-lesson")).filter(function(el){return el.style.display!=="none";});
+  var allOn=vis.every(function(el){return el.querySelector(".sg7m26-chk").checked;});
+  vis.forEach(function(el){el.querySelector(".sg7m26-chk").checked=!allOn;});
+});
+btnKey.addEventListener("click",function(){
+  if(!current) return;
+  var s=paper.querySelector("#sg7m26KeySheet");
+  if(!s) return;
+  var show=s.style.display!=="block";
+  s.style.display=show?"block":"none";
+  btnKey.textContent=show?"🔐 उत्तरतालिका लपवा":"🔑 उत्तरतालिका दाखवा / लपवा";
+});
+btnPrev.addEventListener("click",function(){
+  if(!current) return;
+  try{previewArea.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){previewArea.scrollIntoView();}
+});
+btnPrint.addEventListener("click",function(){
+  if(!current){alert("प्रथम पेपर तयार करा.");return;}
+  var clone=paper.cloneNode(true);
+  var ks=clone.querySelector("#sg7m26KeySheet");
+  if(ks){ks.parentNode.removeChild(ks);}
+  var pCss="@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap');@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;padding:0;background:#fff;color:#000;font-family:'Mukta','Noto Sans Devanagari','Nirmala UI',Mangal,sans-serif;font-size:14.5px;line-height:1.58}.sg7m26-sheet{width:100%;min-height:270mm;padding:10mm 11mm 16mm;background:#fff;position:relative;border:2px solid #000;outline:1px solid #000;outline-offset:-5px}.sg7m26-header{text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px}.sg7m26-school{font-size:19.5px;font-weight:800;margin:0}.sg7m26-test{font-size:16px;font-weight:800;margin:2px 0 3px}.sg7m26-lessonInfo{font-size:12.5px;font-weight:700;color:#1e293b;margin:0 0 4px}.sg7m26-modeBadge{display:inline-block;padding:1px 9px;border:1px solid #000;border-radius:4px;font-size:12px;font-weight:800;margin-bottom:4px}.sg7m26-meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:13.2px;font-weight:800;flex-wrap:wrap}.sg7m26-studentRow{display:flex;justify-content:space-between;gap:8px;margin-top:7px;padding-top:6px;border-top:1px dashed #555;font-size:12.8px;font-weight:700;flex-wrap:wrap}.sg7m26-sec{margin-bottom:10px}.sg7m26-qhead{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:800;margin:11px 0 6px;padding-bottom:2px;border-bottom:1px solid #94a3b8}.sg7m26-qmarks{font-size:12.8px;font-weight:800;white-space:nowrap;margin-left:8px}.sg7m26-qblock{margin:6px 0 9px;break-inside:avoid;page-break-inside:avoid}.sg7m26-q{margin:4px 0 3px 8px;font-weight:700}.sg7m26-picBox{display:flex;align-items:center;gap:12px;margin:5px 0 7px 18px;padding:8px 10px;border:1px solid #94a3b8;border-radius:8px;background:#f8fafc}.sg7m26-picSvg{flex-shrink:0;width:126px;height:74px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #94a3b8;border-radius:6px;padding:3px}.sg7m26-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;margin:3px 0 5px 20px;font-size:13.4px;font-weight:600}.sg7m26-ansLine{display:flex;align-items:flex-end;gap:7px;margin:5px 0 10px 20px;font-size:13.2px;font-weight:700}.sg7m26-line{flex:1;height:22px;border-bottom:1.2px dotted #444}.sg7m26-box{width:94%;height:78px;margin:5px 0 10px 20px;border:1px solid #666;border-radius:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,#e2e8f0 25px,#e2e8f0 26px)}.sg7m26-medbox{height:108px}.sg7m26-watermark{position:fixed;right:12mm;bottom:7mm;font-size:9.5px;color:rgba(0,0,0,.44);font-style:italic;font-weight:800;letter-spacing:.4px}";
+  try{
+    var fr=document.createElement("iframe");
+    fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    document.body.appendChild(fr);
+    var doc=fr.contentWindow.document;
+    doc.open();
+    doc.write('<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>इयत्ता 7 वी गणित LBA / FA प्रश्नपत्रिका - SmartGuruji</title><style>'+pCss+'</style></head><body>'+clone.outerHTML+'</body></html>');
+    doc.close();
+    setTimeout(function(){
+      try{fr.contentWindow.focus();fr.contentWindow.print();}
+      catch(err){window.print();}
+      finally{setTimeout(function(){if(fr.parentNode){fr.parentNode.removeChild(fr);}},2000);}
+    },600);
+  }catch(e){
+    window.print();
+  }
+});
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",initSg7Mat26);}
+else{initSg7Mat26();}
 })();
 </script>
 </body>
